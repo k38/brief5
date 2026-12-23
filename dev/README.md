@@ -23,6 +23,7 @@ python3 tests/rec.py
 
 ## 部品（人は全員 -z が正面、建物は +z が正面、船のへさきは -z）
 - `soldier('種類:姿勢')`：`KN` よろいの騎士・歩兵（`c` 上着、`c2` 四つに分ける2色め、`fl` 金のしるし、`cr` 十字、`hl` かぶと bac/vis/bare、`kr` 王冠、`w` 持ち物 sword/axe/lance/bare、`pl` 羽かざり）、`AR` 長弓兵（`:draw` で引きしぼる）、`gen` 弩の兵、`NB` 王・貴族（`:sit` すわる）、`ON` 女の人、`HT_` 村の男、`SP_` 神父・司教。
+- **体つき（頭身）**：`soldier(種類)` は場面用で約6頭身（`hosoBake` で足と胴をのばす）。材料つき `soldier(種類, mat)` と `soldier(種類, null, 1)` は戦闘の駒・戦場の背景用で約4頭身。小さいジャンヌ `jk` は子どもなので4頭身のまま。形をくずしたくない持ち物は、グループに `userData.rg=大きさ` をつける。
 - ジャンヌのよろいすがたは `jd`、子どものころは `jk`（小さくして置く）。
 - `hata('fr'|'en'|'sg'|'jd'|'or'|'bu'|色)`：フランス王家、イングランド王、聖ジョージ、ジャンヌ、オルレアン公、ブルゴーニュ。
 - 建物など：`ie` わらぶきの家、`mati` 町の家、`kyokai(big)` 教会、`jouheki` 城壁、`maruto` 円い塔、`joumon` 城門、`tento`、`taihou` 大砲、`kogu('en')` 船、`niguruma` 荷車、`kuiRow` 杭、`hituji`・`usi`、`mugi` 麦畑、`rainM` 雨、`yaTaba` 矢のたば。
