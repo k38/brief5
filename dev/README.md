@@ -42,6 +42,6 @@ python3 tests/rec.py
 - セーブは localStorage `jeanne_v1`、デバッグは `?debug=1`。
 
 ## 章を1つ足す手順
-1. `src.html` に、目印の文のすぐ前・後へ書き足す。第2章でした書き足しの一覧が `chapters/ch2.py`（見本。もう一度実行はしない）。足す所：`KN`/`NB`/`ON`（人）、`POLY`・`R.xxx`・`labels`・`CAM`・`TEXV`（地図）、`scXxx` と `SCN`（場面。`cams` には必ず `base` を入れる）、`POR` と `NAMES`（立ち絵）、`PEOPLE`・`CHART`・`EVENTS`・`YOMI`（記録）、`CHn`（台本）、`WORKS.xxx`（作業）、`BATTLES`（戦闘）、`CH`（章の一覧。前の章の `next` も直す）。
+1. `src.html` に、目印の文のすぐ前・後へ書き足す。第2章でした書き足しの一覧が `chapters/ch2.py`、第3章からは共通の道具 `chapters/lib.py` を使う（見本は `chapters/ch3.py`。もう一度実行はしない）。足す所：`KN`/`NB`/`ON`（人）、`POLY`・`R.xxx`・`labels`・`CAM`・`TEXV`（地図）、`scXxx` と `SCN`（場面。`cams` には必ず `base` を入れる）、`POR` と `NAMES`（立ち絵）、`PEOPLE`・`CHART`・`EVENTS`・`YOMI`（記録）、`CHn`（台本）、`WORKS.xxx`（作業）、`BATTLES`（戦闘）、`CH`（章の一覧。前の章の `next` も直す）。
 2. `shots.py` で場面、`story.py 章` で通し、`rec.py` で関係図、戦いがあれば `bot.py 章 hold/attack/end`。戦いのない章は `rec.py` の `seen` に `story章番号:1` を足す。
 3. 顔は `EY` が、目といっしょに明るい顔の板を置く。
