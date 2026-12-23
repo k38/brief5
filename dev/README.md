@@ -1,0 +1,41 @@
+# ジャンヌ・ダルク 開発用ファイル
+
+公開中のゲーム（リポジトリ直下の `index.html`）の元になるファイル一式です。「源平合戦」（k38/brief3、第9章の時点）のしくみをコピーし、場面・台本・戦闘データ・日本の部品を作りかえました。会話・記録・作業・戦闘の基本のしくみは brief3 と同じです。**くわしい戦闘の設定（守って進む、にげる、火をつける など）は k38/brief3 の `dev/README.md` を見てください。**
+
+| ファイル | 内容 |
+|---|---|
+| `src.html` | ゲームの全ソース（1ファイル）。陸地データの所だけ `%%LAND%%` |
+| `build.py` | `geo/land.txt` を埋めこみ、`index.html`（公開用）と `test.html`（テスト用）を作る |
+| `geo/ext2.js` | 陸地データを作る（`npm install` のあと `node ext2.js`）。範囲は経度-6.5〜9.5、緯度42〜53.5 |
+| `tests/`、`tools/ed.py` | Playwright のテスト、文字の置きかえ |
+
+## ビルドと確認
+```
+python3 build.py && node --check /tmp/g.js
+python3 -m http.server 8765     # このフォルダで起動
+python3 tests/shots.py 場面,変化,ミリ秒 ...
+python3 tests/story.py 章番号 [pre|post]
+python3 tests/bot.py 章番号 [attack|fire|hold|end]
+python3 tests/rec.py
+```
+- `hold`＝動かずに射る・戦う（守る戦いの目安）、`end`＝ターン終了だけ（負けるはず）。
+- 公開：`index.html` をリポジトリ直下にコピーして push。
+
+## 部品（人は全員 -z が正面、建物は +z が正面、船のへさきは -z）
+- `soldier('種類:姿勢')`：`KN` よろいの騎士・歩兵（`c` 上着、`c2` 四つに分ける2色め、`fl` 金のしるし、`cr` 十字、`hl` かぶと bac/vis/bare、`kr` 王冠、`w` 持ち物 sword/axe/lance/bare、`pl` 羽かざり）、`AR` 長弓兵（`:draw` で引きしぼる）、`gen` 弩の兵、`NB` 王・貴族（`:sit` すわる）、`ON` 女の人、`HT_` 村の男、`SP_` 神父・司教。
+- ジャンヌのよろいすがたは `jd`、子どものころは `jk`（小さくして置く）。
+- `hata('fr'|'en'|'sg'|'jd'|'or'|'bu'|色)`：フランス王家、イングランド王、聖ジョージ、ジャンヌ、オルレアン公、ブルゴーニュ。
+- 建物など：`ie` わらぶきの家、`mati` 町の家、`kyokai(big)` 教会、`jouheki` 城壁、`maruto` 円い塔、`joumon` 城門、`tento`、`taihou` 大砲、`kogu('en')` 船、`niguruma` 荷車、`kuiRow` 杭、`hituji`・`usi`、`mugi` 麦畑、`rainM` 雨、`yaTaba` 矢のたば。
+- `WD=WD_A` にすると、そのあと置く木が秋の色になる（終わったら `WD=WD_N`）。
+
+## 場面
+`mura`（base/pest/ko）、`hall`（base/sou/phi/edo）、`crecy`（base/gen/ato、`api` は作業用）、`hama`、`harf`（base/yamai）、`ame`、`yoru`（base/king/fra）、`no`（base/fra/ato/mj/orl）。地図は `map:` west/gas/two/crecy/harf/calais/kaeru/domr。
+
+## 戦闘で新しくしたこと
+- `kui:true`：マス `X` が「杭の列」になる。騎馬は入れない。杭の列にいる部隊は、騎馬からの攻撃が -4。
+- 部隊の `long:1`・`rng:3`：長弓。3マス先まで、5の傷。
+- 目安（第1章）：動かずに守るだけの操作で評価B、何もしないと失敗。
+
+## 記録
+- 関係図の名前の上（`y`）には、もとのつづり、または読みを書く。`col` は、青＝フランス、赤＝イングランド、金＝そのほか。
+- セーブは localStorage `jeanne_v1`、デバッグは `?debug=1`。
