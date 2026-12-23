@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 CI=sys.argv[1] if len(sys.argv)>1 else '1';MODE=sys.argv[2] if len(sys.argv)>2 else 'attack';T=f'/tmp/b{CI}{MODE[0]}'
 PICK="()=>{const {U}=window.__gal();const r=U.filter(u=>u.side==='r'&&!u.gone&&!u.done).sort((a,b)=>(a.vip?1:0)-(b.vip?1:0)||(a.ld?1:0)-(b.ld?1:0)||a.y-b.y)[0];return r?[r.x,r.y]:null}"
 DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.sel;const es=U.filter(e=>!e.gone&&e.side==='e');let best=null;
- const rd=es.filter(e=>e.ridge);const weak=u.hp<=u.mhp*(u.ld?.5:.35);let hs=null;MAP.forEach((r,y)=>{const x=r.indexOf('Y');if(x>=0)hs=[x,y];});
+ const rd=es.filter(e=>e.ridge);if(!es.length&&!u.noatk&&MAP.some(r=>r.includes('z'))){const Z=[];MAP.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='z')Z.push([x,y]);}));let b=null;for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const d=Math.min(...Z.filter(([a,c])=>!U.some(o=>!o.gone&&o!==u&&o.x===a&&o.y===c)).map(([a,c])=>Math.abs(a-x)+Math.abs(c-y)*2),99);if(!b||d<b[2])b=[x,y,d];}return [b[0],b[1]];}const weak=u.hp<=u.mhp*(u.ld?.5:.35);let hs=null;MAP.forEach((r,y)=>{const x=r.indexOf('Y');if(x>=0)hs=[x,y];});
  const BF=(ok)=>{const d={},q=[];MAP.forEach((r,y)=>[...r].forEach((c,x)=>{if(ok(c)){d[x+','+y]=0;q.push([x,y]);}}));while(q.length){const [x,y]=q.shift();for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,k=X+','+Y;if(!MAP[Y]||!MAP[Y][X]||'QGK'.includes(MAP[Y][X])||k in d)continue;d[k]=d[x+','+y]+1;q.push([X,Y]);}}return d;};
  /*GATEHOLD*/if(MAP.some(r=>r.includes('k'))&&(u.id==='g1'||u.id==='g2')){const gx=u.id==='g1'?4:3;let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);const q=Math.abs(x-gx)+Math.abs(y-7);if(!b||q<b[2])b=[x,y,q];}return [b[0],b[1]];}
  const V=MAP.some(r=>r.includes('u')),vip=U.find(o=>o.vip&&!o.gone);if(V&&(u.vip||(!F.cart&&MAP.some(r=>r.includes('z'))))){const d=BF(c=>c===(F.cart||u.vip?'u':'z'));const pick=u.vip||(MAP[2].includes('G')&&u.id==='hero'&&F.turn>2)?1:.45;for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const D=Math.min(9,...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));const s=(d[k]??50)*pick+(u.vip?0:D*.8);if(!best||s<best.s)best={s,x,y};}return [best.x,best.y];}
@@ -27,7 +27,11 @@ async def main():
     for step in range(900):
       if await pg.is_visible('#dlg.on'):
         t=await pg.inner_text('#dtx')
+        if lt and not await pg.is_visible('#battle.on'):  # 戦いのとちゅうの場面
+          cn=globals().get('CN',0);globals()['CN']=cn+1;await shot(f'{T}_c{cn:02d}.png')
         await pg.evaluate("()=>document.querySelector('#dlg').click()");await pg.wait_for_timeout(80);continue
+      if await pg.is_visible('#wk.on'):
+        await pg.evaluate("()=>{const b=document.querySelector('#wk .opt[data-v=ok]')||document.querySelector('#wk .wkgo');b&&b.click()}");await pg.wait_for_timeout(500);continue
       if await pg.is_visible('#res.on'):
         await pg.wait_for_timeout(5000);await pg.screenshot(path=T+'_res.png');print('RES',(await pg.inner_text('#rb')).replace('\n',' '),flush=True);await pg.click('#rgo');continue
       if await pg.is_visible('#chap.on'):
