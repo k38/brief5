@@ -52,6 +52,7 @@ async def main():
         bt=await pg.eval_on_selector_all('#panel button','b=>b.map(x=>x.dataset.a)')
         try:
           if 'stake' in bt and MODE=='fire': await btn('stake');print('  火をつけた');await pg.wait_for_timeout(4500);await shot(T+'_burn.png');continue
+          if 'stake' in bt and 'atk' not in bt and MODE=='attack': await btn('stake');await pg.wait_for_timeout(900);continue
           a='atk' if 'atk' in bt else 'pila' if 'pila' in bt else None
           if a:
             await btn(a);await pg.wait_for_timeout(150)

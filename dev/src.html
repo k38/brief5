@@ -339,6 +339,7 @@ function sinpu(o){const g=new THREE.Group(),c=o.c||'#2e2a2c';cy(g,.095,.16,.28,c
  if(o.mi){bx(g,.12,.1,.07,'#f4efe2',0,.56,0);const t=mesh(cone(.075,.09,4),M('#f4efe2'),0,.65,0);t.rotation.y=Math.PI/4;t.scale.z=.6;g.add(t);bx(g,.02,.13,.074,'#d9b04a',0,.575,0);}else{cy(g,.069,.071,.035,o.hr||'#5a4636',0,.485,.004,0,0,0,10);}return g;}
 /* 名前つきの人物と兵の種類（よろい） */
 const KN={
+ auk:{c:'#5a7a3a',hl:'bac',hr:'#4a3828',be:1,w:'sword'},tal:{c:'#b8281e',c2:'#f0c84a',hl:'bare',hr:'#6a5a4a',hs:'bowl',be:1,w:'bare'},
  dun:{c:'#2f6ad0',fl:'#f0c84a',hl:'bare',hr:'#5a3a22',hs:'bowl',w:'flag'},dus:{c:'#2f6ad0',fl:'#f0c84a',hl:'bare',hr:'#5a3a22',hs:'bowl',w:'bare'},duk:{c:'#2f6ad0',fl:'#f0c84a',hl:'bac',w:'sword'},
  eca:{c:'#b8281e',c2:'#23458f',hl:'bare',hr:'#8a6a3a',hs:'bowl',be:1,w:'bare'},mil:{c:'#4a7a9a',st:'#8a8478',dk:'#5a5248',hl:'bac',w:'axe'},mi2:{c:'#b88a3a',st:'#8a8478',dk:'#5a5248',hl:'bac',w:'axe'},jdr:{c:'#e8e4da',st:'#dfe4ea',dk:'#a8b0b8',hl:'bare',hr:'#4a3020',hs:'bob',w:'flag',sk:'#efc6a2'},
  jol:{c:'#3c4256',st:'#54483c',dk:'#332a24',hl:'bare',hr:'#3a2618',hs:'bob',w:'lance',sk:'#efc6a2'},jds:{c:'#e8e4da',st:'#dfe4ea',dk:'#a8b0b8',hl:'bare',hr:'#4a3020',hs:'bob',w:'bare',sk:'#efc6a2'},
@@ -371,9 +372,9 @@ const KN={
 };
 const AR={fy:{c:'#4a7a9a',h:'#5a4a3a',hl:'cap'},ea:{c:'#f2eee4',cr:1,h:'#5a4a3a'},eb:{c:'#6a8a4a',h:'#5a4a3a',hl:'cap'},ec:{c:'#a87a4a',h:'#4a4a4a',hl:'hood',hc:'#5a3a2a'},ed:{c:'#8a4a3a',h:'#4a4638',hl:'hood',hc:'#3f5a3a'},capt:{c:'#b8281e',h:'#4a3a2a',hl:'cap',hr:'#8a8478'}};
 const NB={daz:{c:'#5a5a6e',f:'#cfc6b4',hr:'#7a5230',hs:'bob',hat:'none'},ven:{c:'#a83a2a',f:'#f4efe2',fl:'#f0c84a',hr:'#5a4a3a',hs:'bowl',hat:'none',be:1},gol:{c:'#c8962a',f:'#f4efe2',hr:'#3a2a1e',hat:'chap',hc:'#a8281e'},lou:{c:'#2f6ad0',f:'#f4efe2',fl:'#f0c84a',hr:'#a8783a',hat:'chap',hc:'#8a2a3a'},jsp:{c:'#2e2628',f:'#a87a3a',hr:'#3a2a1e',hat:'chap',hc:'#1c1618'},dau:{c:'#3a6ac8',f:'#f4efe2',fl:'#f0c84a',hr:'#7a5230',hs:'bob',hat:'none'},phb:{c:'#1e1c22',f:'#4a3a2a',hr:'#4a3220',hs:'bob',hat:'chap',hc:'#141218'},ph:{c:'#23458f',f:'#f4efe2',fl:'#f0c84a',hr:'#7a5a34',hat:'crown',be:1},ch4:{c:'#2f55a4',f:'#f4efe2',fl:'#f0c84a',hr:'#a8783a',hat:'crown'},ed0:{c:'#b8281e',f:'#f4efe2',fl:'#f0c84a',hr:'#a87a3a',hat:'crown'},ka:{c:'#5a4a8a',f:'#e8dcc4',hr:'#8a847a',hat:'chap',hc:'#3a2f5a',be:1},n1:{c:'#7a2a3a',hr:'#5a3a22',hat:'chap'},n2:{c:'#2f6a5a',hr:'#8a6a3a',hat:'chap',hc:'#1f4a3e'},n3:{c:'#a8762e',hr:'#3a2618',hat:'chap',hc:'#6a2a2a',be:1},ch6:{c:'#23458f',f:'#f4efe2',fl:'#f0c84a',hr:'#b0a088',hat:'crown'},mj:{c:'#23458f',f:'#23458f',fl:'#f0c84a',hr:'#6a4a2a',hat:'chap',hc:'#23458f'}};
-const ON={yol:{c:'#2f5a6a',c2:'#2f5a6a',zu:'#f4efe2'},roy:{c:'#8a5a3a',ap:1,zu:'#e8d8b0'},jg:{c:'#c8402e',c2:'#b83626',hr:'#3a2618'},rom:{c:'#4a6a8a',ap:1,zu:'#b8c8dc'},hau:{c:'#d8a040',hr:'#a8743a'},men:{c:'#6a9a6a',hr:'#5a3a22'},isb:{c:'#6a3a8a',c2:'#6a3a8a',zu:'#f0d890'},cat:{c:'#d8c8ec',c2:'#d8c8ec',hr:'#c89a4a'},isa:{c:'#8a2a4a',c2:'#8a2a4a',hr:'#8a6a3a',zu:'#f4efe2'},w1:{c:'#7a5a8a',ap:1,zu:'#f0e8d8'},w2:{c:'#a85a3a',ap:1,zu:'#e8d8b8'},w3:{c:'#4a7a6a',hr:'#8a5a30'},jk:{c:'#c8402e',hr:'#3a2618'},g2:{c:'#5a8ab0',hr:'#a8783a'}};
-const HT_={kaj:{c:'#7a4a2a',h:'#4a4038',hr:'#3a2a1e',be:1},eka:{c:'#4a6a8a',h:'#4a4038',hood:'#a8483a'},lax:{c:'#5a7a5a',h:'#5a4a38',hood:'#8a6a3a'},jac:{c:'#6a5a48',h:'#48403a',hr:'#5a4632',be:1},h1:{c:'#7a8a5a',hat:1},h2:{c:'#a8845a',h:'#6a5038',hood:'#7a4a3a'},h3:{c:'#5a7a9a',h:'#48566e',hat:1,be:1},h4:{c:'#8a5a4a',h:'#4a4a4a',be:1},bo:{c:'#c8a04a',h:'#5a5a6a',hr:'#a8783a'}};
-const SP_={dom:{c:'#f0ece0',hr:'#4a3a2a'},aug:{c:'#262428',hr:'#6a4a2a'},gak:{c:'#7a2a2a',hr:'#a8a298'},p1:{},p2:{c:'#5a4030'},bi:{c:'#f0e8d8',st:'#c8a23a',mi:1}};
+const ON={jne:{c:'#d8d0bc',c2:'#d8d0bc',hr:'#4a3020'},yol:{c:'#2f5a6a',c2:'#2f5a6a',zu:'#f4efe2'},roy:{c:'#8a5a3a',ap:1,zu:'#e8d8b0'},jg:{c:'#c8402e',c2:'#b83626',hr:'#3a2618'},rom:{c:'#4a6a8a',ap:1,zu:'#b8c8dc'},hau:{c:'#d8a040',hr:'#a8743a'},men:{c:'#6a9a6a',hr:'#5a3a22'},isb:{c:'#6a3a8a',c2:'#6a3a8a',zu:'#f0d890'},cat:{c:'#d8c8ec',c2:'#d8c8ec',hr:'#c89a4a'},isa:{c:'#8a2a4a',c2:'#8a2a4a',hr:'#8a6a3a',zu:'#f4efe2'},w1:{c:'#7a5a8a',ap:1,zu:'#f0e8d8'},w2:{c:'#a85a3a',ap:1,zu:'#e8d8b8'},w3:{c:'#4a7a6a',hr:'#8a5a30'},jk:{c:'#c8402e',hr:'#3a2618'},g2:{c:'#5a8ab0',hr:'#a8783a'}};
+const HT_={kos:{c:'#3a6ab0',h:'#c8b48a',hr:'#a8743a'},kaj:{c:'#7a4a2a',h:'#4a4038',hr:'#3a2a1e',be:1},eka:{c:'#4a6a8a',h:'#4a4038',hood:'#a8483a'},lax:{c:'#5a7a5a',h:'#5a4a38',hood:'#8a6a3a'},jac:{c:'#6a5a48',h:'#48403a',hr:'#5a4632',be:1},h1:{c:'#7a8a5a',hat:1},h2:{c:'#a8845a',h:'#6a5038',hood:'#7a4a3a'},h3:{c:'#5a7a9a',h:'#48566e',hat:1,be:1},h4:{c:'#8a5a4a',h:'#4a4a4a',be:1},bo:{c:'#c8a04a',h:'#5a5a6a',hr:'#a8783a'}};
+const SP_={ek1:{c:'#e8e0cc',st:'#8a2a3a'},ek2:{c:'#5a6a8a',st:'#e8dcc0'},dom:{c:'#f0ece0',hr:'#4a3a2a'},aug:{c:'#262428',hr:'#6a4a2a'},gak:{c:'#7a2a2a',hr:'#a8a298'},p1:{},p2:{c:'#5a4030'},bi:{c:'#f0e8d8',st:'#c8a23a',mi:1}};
 /* 場面の人の体つき：戦闘の駒（約4頭身）を、約6頭身にする。足と胴をのばし、全体をちぢめる。
    剣・槍・引いた弓（userData.rg のグループ）は、形をくずさず、持つ所だけ合わせて動かす */
 const HOX=.76,HOY=.73;
@@ -858,9 +859,9 @@ function scTorel(){seed=861;const g=new THREE.Group();const sD=sky('#6a94c0','#f
  const br=(z0,z1)=>{for(let z=z0;z>z1;z-=.7){g.add(mesh(box(2.7,.22,.68),M('#b4aa94'),0,-.11,z-.34));for(const s of [-1,1])g.add(mesh(box(.2,.5,.68),M(Math.round(z*10)%2?'#a89e88':'#aea48e'),s*1.35,.2,z-.34));}for(let z=z0-1;z>z1;z-=2.6)g.add(mesh(box(3.3,1.7,.8),M('#9a907c'),0,-.95,z));};br(4,-3.0);br(-5.6,-10.5);
  /* こわされたアーチ */for(const [x,z,r] of [[-.8,-3.1,.3],[.5,-3.15,-.2],[.9,-5.4,.4],[-.4,-5.45,.1]])g.add(mesh(box(.5,.24,.4),M('#a0967f'),x,-.18,z));for(let i=0;i<6;i++){const m=mesh(box(.1,.08,1.5),M('#6a4c30'),-1+i*.4,-.05,-3.0-(i%2)*.25);m.rotation.x=(i%2)*.14;g.add(m);}
  const F=new THREE.Group();for(const s of [-1,1])F.add(place(maruto(3.6,.95,'#5a5f74'),s*1.75,-.4,0));F.add(place(jouheki(2.4,2.7,'#aaa28e'),0,0,0));bx(F,1.1,1.4,.1,'#2e241c',0,.7,.25);for(let i=0;i<4;i++)bx(F,.04,1.4,.03,'#5a4a3a',-.4+i*.27,.7,.31);for(const [x,y,z] of [[-1.75,4.0,.2],[1.75,4.0,.2]])F.add(place(hata('en'),x+.2,y-.9,z+.8,0,1.5));place(F,0,0,-11.2);g.add(F);const bank=mesh(box(70,1.6,14),M('#8a9a5c'),0,-1.0,-21);g.add(bank);for(let i=0;i<18;i++)g.add(place(zoki(rr(1.5,2.4)),(i%2?1:-1)*rr(5,17),-.2,rr(-22,-16)));for(let i=0;i<5;i++)g.add(place(tento('#e8e0cc','#8a3a30'),(i-2)*2.4+(i>1?3:-3),-.2,-15.5,0,1.1));
- const P=PH(g,['base','yobu']);put(P.base,'eca',-.35,.75,HL-.6,1.5);put(P.base,'esh',.5,.65,HR+.5,1.44);put(P.base,'ea',1.1,-.3,HR+.4,1.42);put(P.base,'ec',-1.0,-.3,HL-.5,1.42);
+ const P=PH(g,['base','yobu','ya']);put(P.ya,'jds',-.4,.8,.3,1.4);put(P.ya,'fy:draw',.4,.45,.1,1.46);put(P.ya,'p2',1.15,.3,.4,1.44);for(const [x,k] of [[-.8,'ea'],[.1,'esh'],[.8,'eb']])put(P.ya,k,x,-10.5,Math.PI,1.42,2.45);const LT=new THREE.Group();{const a=arrowM(LT,0,0,0,0,0,.5);bx(LT,.09,.05,.12,'#f6f0dc',0,.0,.04);}P.ya.add(LT);put(P.base,'eca',-.35,.75,HL-.6,1.5);put(P.base,'esh',.5,.65,HR+.5,1.44);put(P.base,'ea',1.1,-.3,HR+.4,1.42);put(P.base,'ec',-1.0,-.3,HL-.5,1.42);
  put(P.yobu,'jds',-.35,.55,.25,1.4);put(P.yobu,'aul',.55,.8,.0,1.48);{const h=hata('jd');place(h,-.75,0,.35,.15,1.5);P.yobu.add(h);}for(const [x,k] of [[-1.05,'ea'],[0,'esh'],[1.0,'eb']])put(P.yobu,k,x*.8,-10.5,Math.PI,1.42,2.45);
- const cams={base:[0,1.05,-1.2,-.3,1.0,6.0],yobu:[0,1.25,-1.6,.35,1.2,6.2]};return scRet({g,fog:['#e4dccc',18,70],cams,on(v){const y=v==='yobu';vis(P.yobu,y);vis(P.base,!y);},update(){}});}
+ const cams={base:[0,1.05,-1.2,-.3,1.0,6.0],yobu:[0,1.25,-1.6,.35,1.2,6.2],ya:[0,1.25,-1.6,-.35,1.2,6.2]};let t0=0;return scRet({g,fog:['#e4dccc',18,70],cams,on(v){const k=P[v]?v:'base';for(const q in P)vis(P[q],q===k);t0=-1;},update(t){if(!P.ya.visible)return;if(t0<0)t0=t;const k=((t-t0)%4.5)/1.6;LT.visible=k<1;const z=.0-k*10,y=1.25+k*1.5+Math.sin(Math.min(1,k)*Math.PI)*1.1;LT.position.set(.3-k*.25,y,z);LT.rotation.x=.35-k*.7;}});}
 /* 雪のこる野原の、荷車のかこみ（ニシンの戦い） */
 function scNisin(){seed=871;const g=new THREE.Group();g.add(sky('#8a9cb4','#e4e0d4','#8a8a80'));dayL(g,{sc:'#f0ece0'});flatGround(g,'#a8a07c');okaRow(g,6,-52,-44,-34,34,'#98988a');for(let i=0;i<26;i++)g.add(place(pine(rr(1.4,2.2)),(i%2?1:-1)*rr(6,16),0,rr(-22,-8)));
  for(let i=0;i<9;i++){const a=-1.2+i*.3,c=niguruma();place(c,Math.sin(a)*4.2,0,-5.6+Math.cos(a)*2.4-1.6,a+Math.PI/2,1.35);g.add(c);}const taru=(x,z,y=0,rz=0)=>{const k=new THREE.Group();cy(k,.17,.17,.4,'#8a6038',0,.2,0,0,0,0,10);cy(k,.19,.19,.16,'#8a6038',0,.2,0,0,0,0,10);for(const h of [.07,.33])cy(k,.178,.178,.03,'#3a3a3e',0,h,0,0,0,0,10);place(k,x,y,z);k.rotation.z=rz;g.add(k);};
@@ -874,9 +875,27 @@ function scKawa(){seed=881;const g=new THREE.Group();const sD=sky('#6aa6de','#f6
  put(P.base,'jds',-.45,.85,HL-.4,1.4);put(P.base,'dus',.45,.8,HR+.4,1.5);put(P.base,'aul',-1.2,-.1,HL-.5,1.46);put(P.base,'mil',1.2,-.2,HR+.5,1.42);{const c=niguruma();place(c,1.3,0,-1.5,.7,1.2);P.base.add(c);}
  fn(P.base,-1.5,-6.2,1.3,1.1);fn(P.fune,.9,-5.2,HL+.15,1.35);fn(P.fune,-1.7,-6.8,HL+.05,1.25);fn(P.fune,3.0,-7.4,HL+.1,1.25);put(P.fune,'jds',-.4,.85,-.35,1.4);put(P.fune,'dus',.45,.8,.3,1.5);put(P.fune,'h3',1.15,-.4,.2,1.42);const HF=hata('jd');place(HF,-.8,0,.55,Math.PI+.15,1.5);HF.rotation.y=.1;P.fune.add(HF);
  const cams={base:[0,1.0,-.9,-.3,1.0,5.8],kou:[0,1.0,-.9,.35,1.05,6.1],fune:[0,1.1,-1.4,.3,1.1,6.0]};return scRet({g,fog:['#eef0dc',18,80],cams,on(v){const k=P[v]?v:'base';for(const q in P)vis(P[q],q===k);vis(T,k!=='kou');},update(t){FN.forEach((b,i)=>{b.rotation.z=Math.sin(t*1.3+i)*.03;b.position.y=-.1+Math.sin(t*1.1+i*2)*.02;});if(P.kou.visible)K.forEach(r=>gallop(r.userData.h,t*4+r.userData.b,.35));}});}
+/* ブーシェの家。base=ねむる oki=とび起きる yoru=戦いの夜 mati=待つ昼 */
+function scBou(){seed=891;const g=new THREE.Group();g.add(sky('#201812','#30241a','#14100c'));const sun=lights(g,{hs:'#f0e2cc',hg:'#5a4634',hi:.62,sc:'#fff0d4',si:.65,sp:[-4,8,6],sr:7}),hemi=g.children.find(o=>o.isHemisphereLight);flatGround(g,'#8a6846');for(let i=0;i<14;i++)g.add(mesh(box(8,.012,.03),M('#6a4e34'),0,.006,3-i*.5,false));g.add(mesh(box(8,3.6,.2),M('#dccba6'),0,1.8,-2.8));for(const x of [-2.3,-.9,.9,2.3])g.add(mesh(box(.14,3.6,.08),M('#6a4a2e'),x,1.8,-2.66));g.add(mesh(box(8,.14,.08),M('#6a4a2e'),0,2.75,-2.65));for(const s of [-1,1])g.add(mesh(box(.2,3.6,7),M('#ccb98f'),s*2.6,1.8,0,false));
+ const wd=new THREE.Group(),wl=BM('#eaf4fa');g.add(wd);wd.add(mesh(box(.9,1.0,.05),wl,0,1.75,-2.68,false));for(const q of [-.22,0,.22])wd.add(mesh(box(.03,1.0,.07),M('#5a4632'),q,1.75,-2.65,false));for(const q of [-.25,.0,.25])wd.add(mesh(box(.9,.03,.07),M('#5a4632'),0,1.75+q,-2.65,false));
+ /* 寝台 */const bd=new THREE.Group();bx(bd,1.0,.34,2.0,'#6a4426',0,.17,0);bx(bd,.92,.14,1.9,'#f0e8d8',0,.4,0);bx(bd,.94,.1,1.25,'#a83a3a',0,.47,.3);bx(bd,.7,.12,.34,'#fbf6ea',0,.52,-.72);bx(bd,1.05,.95,.1,'#5a3820',0,.48,-1.02);place(bd,-1.05,0,-1.35,.0,1.05);g.add(bd);
+ const st=new THREE.Group();cy(st,.03,.04,1.3,'#5a3a22',0,.65,0);sp(st,.12,'#c4ccd4',0,1.42,0,1,1.15,1);bx(st,.36,.42,.2,'#c4ccd4',0,1.02,0);for(const s of [-1,1])sp(st,.09,'#b4bcc4',s*.22,1.16,0);place(st,1.75,0,-2.1,-.3,.95);g.add(st);const HB=hata('jd');place(HB,1.15,0,-2.4,0,1.45);g.add(HB);
+ const P=PH(g,['base','oki','yoru','mati']);{const n=soldier('jne');n.rotation.y=Math.PI;const q=new THREE.Group();q.add(n);place(q,-1.05,.7,-1.42,0,1.3);q.rotation.x=-Math.PI/2;P.base.add(q);P.base.add(mesh(box(.88,.24,1.0),M('#b04444'),-1.05,.68,-.95));}put(P.base,'kos',.6,.55,HR+.4,1.3);put(P.base,'w1',1.2,-.5,HR+.5,1.38);
+ put(P.oki,'jds',-.15,.8,Math.PI-.3,1.4);put(P.oki,'aul',.6,.55,HR+.5,1.5);put(P.oki,'kos',-.95,.35,HL-.5,1.3);put(P.oki,'w1',1.3,-.4,HR+.4,1.38);
+ put(P.yoru,'jds',-.4,.8,HL-.75,1.4);put(P.yoru,'aug',.5,.65,HR+.5,1.46);{const c=new THREE.Group();bx(c,.5,.05,.4,'#6a4426',0,.52,0);for(const a of [-1,1])for(const b of [-1,1])bx(c,.04,.52,.04,'#5a3a22',a*.2,.26,b*.15);cy(c,.035,.04,.14,'#f6f0dc',0,.61,0);sp(c,.026,'#ffd070',0,.72,0,1,1.8,1);place(c,1.35,0,-.6);P.yoru.add(c);}const L=glowL(P.yoru,1.1,1.0,-.2,1.5,6,'#ffb060');
+ put(P.mati,'jds',-.4,.85,HL-.5,1.4);put(P.mati,'dus',.5,.75,HR+.5,1.5);put(P.mati,'aul',1.2,-.2,HR+.4,1.46);
+ const cams={base:[-.3,.75,-.9,.45,2.1,4.9],oki:[0,.9,-.3,-.3,.85,5.4],yoru:[0,.85,-.2,.3,.75,5.2],mati:[0,.9,-.3,-.3,.8,5.4]};return scRet({g,fog:['#30241a',11,32],cams,on(v){const k=P[v]?v:'base';for(const q in P)vis(P[q],q===k);const n=k==='yoru';vis(HB,k!=='oki');wl.color.set(n?'#26365a':'#eaf4fa');sun.intensity=n?.18:.65;sun.color.set(n?'#8aa0ff':'#fff0d4');hemi.intensity=n?.4:.62;},update(t){if(P.yoru.visible)L.intensity=1.4+.18*Math.sin(t*8);}});}
+/* サン・ルーのとりでの前。base=せめあぐねる味方 kega=傷ついた兵 fuku=神父の服の兵 ato=とりでが落ちる */
+function scSanru(){seed=901;const g=new THREE.Group();const sD=sky('#6a9cd0','#f2e8d0','#88a064'),sE=sky('#4a5478','#e8a074','#6a6a58');g.add(sD,sE);const sun=dayL(g,{sp:[-6,9,6]});flatGround(g,'#94ac62');okaRow(g,6,-56,-46,-36,36,'#8aa478');for(let i=0;i<30;i++)g.add(place(zoki(rr(1.6,2.5)),(i%2?1:-1)*rr(5.5,15),0,rr(-22,-4)));g.add(mesh(box(1.7,.02,14),M('#b4a27c'),0,.012,-3.5,false));
+ const F=new THREE.Group();F.add(place((()=>{const c=new THREE.Mesh(new THREE.SphereGeometry(6,18,8,0,Math.PI*2,0,Math.PI/2),M('#8aa25a'));c.scale.y=.16;c.receiveShadow=true;return c;})(),0,-.05,0));for(let i=0;i<25;i++){const a=Math.PI*(i/24)-Math.PI/2,r=4.1;const p=new THREE.Group();cy(p,.17,.19,1.5,i%2?'#7a5a36':'#6a4c2c',0,.75,0,0,0,0,7);const t=mesh(cone(.175,.34,7),M('#8a6a42'),0,1.67,0);p.add(t);if(Math.abs(i-12)>1)F.add(place(p,Math.sin(a)*r,.45,Math.cos(a)*r*.7));}F.add(place(kyokai(),.2,.8,-.6,0,2.0));F.add(place(maruto(2.6,.6,'#6a5a4a'),-2.2,.7,-.2));{const f=place(hata('en'),-2.2,3.2,-.2,0,1.5);F.add(f);F.userData.f=f;}const FR=place(hata('fr'),-2.2,3.2,-.2,0,1.5);F.add(FR);place(F,0,0,-10.5);g.add(F);smoke(g,1.2,2.6,-10.5,9,1.5);smoke(g,-1.0,2.0,-9.5,7,1.2);
+ const P=PH(g,['base','kega','fuku','ato']);for(const [k,x,z,r] of [['mil',-.75,-1.2,.2],['mi2',.1,-1.6,-.1],['fy:draw',.85,-1.1,-.15],['mil',-1.4,-2.3,.1],['mi2',.55,-2.7,0],['fsh',-.4,-3.3,0]])put(P.base,k,x,z,r,1.42);for(let i=0;i<5;i++){const a=arrowM(P.base,rr(-1.4,1.4),.13,rr(-1,1),-2.3,rr(-.4,.4),.4);}
+ const r1=rider('jdr','white',{deco:1,flag:'jd'});place(r1,-.35,0,.1,HL-.55,1.42);P.kega.add(r1);{const a=put(P.kega,'mi2',.5,.75,Math.PI+.3,1.42);a.rotation.order='YXZ';a.rotation.z=.12;put(P.kega,'h1',.82,.7,Math.PI+.2,1.44);}{const c=niguruma();place(c,1.0,0,-1.3,Math.PI+.3,1.25);P.kega.add(c);}put(P.kega,'auf',-1.5,-.6,HL-.4,1.4);
+ put(P.fuku,'jds',-.55,.85,HL-.4,1.4);put(P.fuku,'mil',-1.15,-.1,HL-.4,1.44);put(P.fuku,'ek1',.35,.6,HR+.4,1.44);put(P.fuku,'ek2',.95,.25,HR+.4,1.46);put(P.fuku,'ek1',.55,-.6,HR+.3,1.42);
+ put(P.ato,'jds',-.25,.85,Math.PI-.35,1.4);put(P.ato,'dus',.55,.6,HR+.5,1.5);for(const [k,x,z] of [['mil',-1.2,-.7],['mi2',1.25,-.8],['fy',.2,-2.2],['mil',-.7,-2.7]])put(P.ato,k,x,z,Math.PI+(x>0?.3:-.3),1.42);
+ const cams={base:[0,1.2,-2.4,-.3,1.15,6.2],kega:[0,.95,-.7,.3,.95,5.9],fuku:[0,.95,-.6,-.3,.9,5.6],ato:[0,1.15,-1.6,.3,1.0,6.0]};return scRet({g,fog:['#ece4d0',18,75],cams,on(v){const k=P[v]?v:'base';for(const q in P)vis(P[q],q===k);const a=k==='ato'||k==='fuku';vis(F.userData.f,!a);vis(FR,a);vis(sE,a);vis(sD,!a);(g.userData.smoke||[]).forEach(p=>vis(p,a));sun.intensity=a?.6:.85;sun.color.set(a?'#ffc090':'#fff2d6');const f=a?'#d8a888':'#ece4d0';this.fog=[f,18,75];if(scene.fog&&cur===this)scene.fog.color.set(f);},update(t){smokeTick(g,t);if(P.kega.visible)gallop(r1.userData.h,t*6,.5);}});}
 function scVoid(){const g=new THREE.Group();g.add(sky('#000000','#000000','#000000'));return {g,fog:['#000000',5,20],cam:[0,0,0,0,1,5]};}
 /* 場面の名前と、作る関数 */
-const SCN={map:buildMap,hill:scTitle,mura:scMura,hall:scHall,crecy:scCrecy,hama:scHama,harf:scHarf,ame:scAme,yoru:scYoru,no:scNo,paris:scParis,hashi:scHashi,seido:scSeido,ki:scKi,niwa:scNiwa,michi:scMichi,vau:scVau,heya:scHeya,tabi:scTabi,orle:scOrle,torel:scTorel,nisin:scNisin,kawa:scKawa,shino:scShino,hiro:scHiro,poi:scPoi,kobo:scKobo,jin:scYoru,void:scVoid};
+const SCN={map:buildMap,hill:scTitle,mura:scMura,hall:scHall,crecy:scCrecy,hama:scHama,harf:scHarf,ame:scAme,yoru:scYoru,no:scNo,paris:scParis,hashi:scHashi,seido:scSeido,ki:scKi,niwa:scNiwa,michi:scMichi,vau:scVau,heya:scHeya,tabi:scTabi,orle:scOrle,torel:scTorel,nisin:scNisin,kawa:scKawa,bou:scBou,sanru:scSanru,shino:scShino,hiro:scHiro,poi:scPoi,kobo:scKobo,jin:scYoru,void:scVoid};
 
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
@@ -1001,6 +1020,8 @@ const POR={
  dunois:svgP(kao('#e4b48e',24,30)+ita('#2f6ad0','',YURI(56,146,.8)+YURI(84,146,.8))+kamiS('#5a3a22','bowl')+mayu(1,3,'#3f2816')+me2('#4a6a7a',75,1)+hana()+kuti(1)),
  glasd:svgP(kao('#dba884',26,32)+ita('#8a3a2a')+kamiS('#4a3226','bowl')+mayu(-3,3.6,'#3a261a')+me(75,.85)+hana()+siwa+kuti(-3)+hige('#4a3226',3)),
  suffolk:svgP(kao('#e4b894',25,31)+ita('#b8281e','#23458f')+kamiS('#8a6a3a','bowl')+mayu(2,3.2,'#6a4e28')+me(75,.9)+hana()+siwa+kuti(1)+hige('#8a6a3a',2)),
+ talbot:svgP(kao('#dcac86',25,31)+ita('#b8281e','#f0c84a')+kamiS('#6a5a4a','bowl')+mayu(-1,3.4,'#4a3e34')+me(75,.85)+hana()+siwa+kuti(-1)+hige('#6a5a4a',3)),
+ kosyo:svgP(kamiU('#a8743a','')+kao('#f4ccaa',22,27)+humei('#3a6ab0','#f4efe2')+kamiS('#a8743a','bowl')+mayu(2,2.2,'#7a5426')+me2('#5a7a4a',76,1.2)+hana(80)+kuti(-1,94)),
  louis:svgP(kamiU('#a8783a','')+kao('#f0c8a4',23,29)+kinu('#2f6ad0','#efe6d2',YURI(28,152,.7)+YURI(112,152,.7))+kamiS('#a8783a','bowl')+mayu(1,2.4,'#7a5426')+me2('#4a7a9a',75,1)+hana()+kuti(2)+bousi('#8a2a3a')),
  jean:svgP(kao('#e0b48c',25,32)+kinu('#2e2628','#a87a3a')+kamiS('#3a2a1e','bowl')+mayu(4,3.4,'#2a1c12')+me(75,.8)+hana()+kuti(-2)+siwa+bousi('#1c1618')),
  dauphin:svgP(kamiU('#7a5230','bob')+kao('#f4d0b0',21,28)+kinu('#3a6ac8','#efe6d2',YURI(28,152,.7)+YURI(112,152,.7))+kamiS('#7a5230','bob')+mayu(4,2.2,'#5a3a20')+me2('#5a6a7a',77,1.05)+hana(81)+kuti(-2,95)),
@@ -1015,13 +1036,13 @@ const POR={
  igirisu:mon_(`<path d="M28 44 H112 V84 C112 108 92 122 70 130 C48 122 28 108 28 84Z" fill="#f4f0e6"/><path d="M62 44 H78 V126 L70 130 L62 126Z M28 70 H112 V86 H28Z" fill="#c8281e"/>`,'#7a2620','#f4f0e6'),
  furansu:mon_(`<path d="M28 44 H112 V84 C112 108 92 122 70 130 C48 122 28 108 28 84Z" fill="#23458f"/>`+YURI(50,70,1.25)+YURI(90,70,1.25)+YURI(70,104,1.25),'#c8b070','#23458f')
 };
-const NAMES={jeanne:'ジャンヌ',henry:'ヘンリー5世',henry_k:'ヘンリー5世',edward:'エドワード3世',philippe:'フィリップ6世',charles4:'シャルル4世',isabelle:'イザベル',kizoku:'フランスの大貴族',kizoku2:'フランスの貴族',taichou:'弓兵の隊長',yumi:'長弓兵',kisi:'騎士',erp:'アーピンガム',york:'ヨーク公',camoys:'カモイズ卿',albret:'ダルブレ',bouci:'ブシコー',orleans:'オルレアン公',alencon:'アランソン公',charles6:'シャルル6世',montjoie:'モンジョワ',louis:'オルレアン公ルイ',jeannette:'ジャンヌ',gerou:'家来',alenco2:'アランソン公',yolande:'ヨランド',seguin:'学者セガン',aulon:'ドーロン',dunois:'デュノワ',suffolk:'サフォーク伯',glasd:'グラスデール',pasq:'パスクレル',jeanne_o:'ジャンヌ',laxart:'ラクサール',baudri:'ボードリクール',royer:'おかみさん',metz:'ジャン・ド・メス',poul:'ベルトラン',sisai:'司祭',jacques:'父ジャック',romee:'母イザベル',hauviette:'オーヴィエット',jean:'ブルゴーニュ公ジャン',dauphin:'王太子シャルル',tanneguy:'タンギー',philippe2:'ブルゴーニュ公フィリップ',isabeau:'王妃イザボー',catherine:'カトリーヌ',bedford:'ベッドフォード公',murabito:'村の男',onna:'村の女'};
+const NAMES={jeanne:'ジャンヌ',henry:'ヘンリー5世',henry_k:'ヘンリー5世',edward:'エドワード3世',philippe:'フィリップ6世',charles4:'シャルル4世',isabelle:'イザベル',kizoku:'フランスの大貴族',kizoku2:'フランスの貴族',taichou:'弓兵の隊長',yumi:'長弓兵',kisi:'騎士',erp:'アーピンガム',york:'ヨーク公',camoys:'カモイズ卿',albret:'ダルブレ',bouci:'ブシコー',orleans:'オルレアン公',alencon:'アランソン公',charles6:'シャルル6世',montjoie:'モンジョワ',louis:'オルレアン公ルイ',jeannette:'ジャンヌ',gerou:'家来',alenco2:'アランソン公',yolande:'ヨランド',seguin:'学者セガン',aulon:'ドーロン',dunois:'デュノワ',talbot:'タルボット',kosyo:'小姓ルイ',suffolk:'サフォーク伯',glasd:'グラスデール',pasq:'パスクレル',jeanne_o:'ジャンヌ',laxart:'ラクサール',baudri:'ボードリクール',royer:'おかみさん',metz:'ジャン・ド・メス',poul:'ベルトラン',sisai:'司祭',jacques:'父ジャック',romee:'母イザベル',hauviette:'オーヴィエット',jean:'ブルゴーニュ公ジャン',dauphin:'王太子シャルル',tanneguy:'タンギー',philippe2:'ブルゴーニュ公フィリップ',isabeau:'王妃イザボー',catherine:'カトリーヌ',bedford:'ベッドフォード公',murabito:'村の男',onna:'村の女'};
 
 
 /* ================= 記録（人物・出来事） ================= */
 /* ふりがな：記録の説明で、はじめて出た所だけにふる（漢字:よみ） */
-const YOMI=Object.fromEntries('百年戦争:ひゃくねんせんそう 王位:おうい 王冠:おうかん 位:くらい 貴族:きぞく 騎士:きし 長弓:ちょうきゅう 弓兵:きゅうへい 歩兵:ほへい 弩:いしゆみ 領主:りょうしゅ 教会:きょうかい 鐘:かね 羊:ひつじ 麦:むぎ 税:ぜい 病気:びょうき 病:やまい 捕虜:ほりょ 使者:ししゃ 大元帥:だいげんすい 元帥:げんすい 母方:ははかた 父方:ちちかた 血すじ:ちすじ 突撃:とつげき 杭:くい 陣:じん 大砲:たいほう 城壁:じょうへき 河口:かこう 上陸:じょうりく 南西:なんせい 北:きた 東:ひがし 家来:けらい 権利:けんり 降参:こうさん 詩:し 争い:あらそい 争う:あらそう 戦い:たたかい 戦:いくさ 敵:てき 味方:みかた 丘:おか 森:もり 畑:はたけ 泥:どろ 矢:や 弓:ゆみ 娘:むすめ 妹:いもうと 息子:むすこ 孫:まご 先頭:せんとう 指揮:しき 命令:めいれい 王宮:おうきゅう 世紀:せいき 農民:のうみん 身分:みぶん 王太子:おうたいし 条約:じょうやく 王妃:おうひ 後つぎ:あとつぎ 橋:はし 町:まち 仲直り:なかなおり 罰:ばつ 結婚:けっこん 摂政:せっしょう 大聖堂:だいせいどう 弟:おとうと 兄:あに 命令:めいれい 庭:にわ 光:ひかり 天使:てんし 聖人:せいじん 聖女:せいじょ 裁判:さいばん 牛:うし 糸:いと 農家:のうか 友だち:ともだち 妖精:ようせい 木:き 声:こえ 守備隊:しゅびたい 隊長:たいちょう 親せき:しんせき 司祭:しさい 悪魔:あくま 馬:うま 剣:けん 旅:たび 服:ふく 宿:やど 案内:あんない 城:しろ 学者:がくしゃ 旗:はた 槍:やり 証拠:しょうこ 奇跡:きせき 手紙:てがみ 修道士:しゅうどうし 大広間:おおひろま 祈り:いのり 祈って:いのって 刃:は 絵かき:えかき 職人:しょくにん 会議:かいぎ 包囲:ほうい 従者:じゅうしゃ 荷車:にぐるま 川上:かわかみ 岸:きし 舟:ふね 帆:ほ 風:かぜ 塩づけ:しおづけ 総大将:そうだいしょう 降参:こうさん 援軍:えんぐん/*YOMI*/'.split(' ').map(s=>s.split(':')));
-const YRE=new RegExp(Object.keys(YOMI).sort((a,b)=>b.length-a.length).map(k=>k==='戦'?'戦(?=を|が|は|の)':['位','岸','舟','帆','風','城','旗','槍','刃','馬','剣','旅','服','宿','庭','光','牛','糸','木','声','橋','町','罰','弟','兄','病','北','東','矢','弓','詩','杭','陣','丘','森','麦','税','孫','妹','娘','羊','鐘','敵'].includes(k)?k+'(?![一-龠])':k).join('|'),'g');
+const YOMI=Object.fromEntries('百年戦争:ひゃくねんせんそう 王位:おうい 王冠:おうかん 位:くらい 貴族:きぞく 騎士:きし 長弓:ちょうきゅう 弓兵:きゅうへい 歩兵:ほへい 弩:いしゆみ 領主:りょうしゅ 教会:きょうかい 鐘:かね 羊:ひつじ 麦:むぎ 税:ぜい 病気:びょうき 病:やまい 捕虜:ほりょ 使者:ししゃ 大元帥:だいげんすい 元帥:げんすい 母方:ははかた 父方:ちちかた 血すじ:ちすじ 突撃:とつげき 杭:くい 陣:じん 大砲:たいほう 城壁:じょうへき 河口:かこう 上陸:じょうりく 南西:なんせい 北:きた 東:ひがし 家来:けらい 権利:けんり 降参:こうさん 詩:し 争い:あらそい 争う:あらそう 戦い:たたかい 戦:いくさ 敵:てき 味方:みかた 丘:おか 森:もり 畑:はたけ 泥:どろ 矢:や 弓:ゆみ 娘:むすめ 妹:いもうと 息子:むすこ 孫:まご 先頭:せんとう 指揮:しき 命令:めいれい 王宮:おうきゅう 世紀:せいき 農民:のうみん 身分:みぶん 王太子:おうたいし 条約:じょうやく 王妃:おうひ 後つぎ:あとつぎ 橋:はし 町:まち 仲直り:なかなおり 罰:ばつ 結婚:けっこん 摂政:せっしょう 大聖堂:だいせいどう 弟:おとうと 兄:あに 命令:めいれい 庭:にわ 光:ひかり 天使:てんし 聖人:せいじん 聖女:せいじょ 裁判:さいばん 牛:うし 糸:いと 農家:のうか 友だち:ともだち 妖精:ようせい 木:き 声:こえ 守備隊:しゅびたい 隊長:たいちょう 親せき:しんせき 司祭:しさい 悪魔:あくま 馬:うま 剣:けん 旅:たび 服:ふく 宿:やど 案内:あんない 城:しろ 学者:がくしゃ 旗:はた 槍:やり 証拠:しょうこ 奇跡:きせき 手紙:てがみ 修道士:しゅうどうし 大広間:おおひろま 祈り:いのり 祈って:いのって 刃:は 絵かき:えかき 職人:しょくにん 会議:かいぎ 包囲:ほうい 従者:じゅうしゃ 荷車:にぐるま 川上:かわかみ 岸:きし 舟:ふね 帆:ほ 風:かぜ 塩づけ:しおづけ 総大将:そうだいしょう 降参:こうさん 援軍:えんぐん 小姓:こしょう 矢文:やぶみ 涙:なみだ 祭り:まつり 門:もん/*YOMI*/'.split(' ').map(s=>s.split(':')));
+const YRE=new RegExp(Object.keys(YOMI).sort((a,b)=>b.length-a.length).map(k=>k==='戦'?'戦(?=を|が|は|の)':['位','涙','門','岸','舟','帆','風','城','旗','槍','刃','馬','剣','旅','服','宿','庭','光','牛','糸','木','声','橋','町','罰','弟','兄','病','北','東','矢','弓','詩','杭','陣','丘','森','麦','税','孫','妹','娘','羊','鐘','敵'].includes(k)?k+'(?![一-龠])':k).join('|'),'g');
 /* 1枚のシートの中で、同じ言葉は1回だけ */
 const furi=(t,seen={})=>t.replace(YRE,w=>{if(seen[w])return w;seen[w]=1;return `<ruby>${w}<rt>${YOMI[w]}</rt></ruby>`;});
 const BL='#3b7cff',RD='#ff5a4a',GD='#f2c94c';
@@ -1069,7 +1090,9 @@ const PEOPLE={
  pasq:{n:'パスクレル',y:'Jean Pasquerel',k:'ジャンヌにつきそう修道士',t:'トゥールの町でジャンヌに会い、それからずっと、ミサをあげ、祈りをともにした。',ch:5,col:BL},
  dunois:{n:'デュノワ',y:'Jean de Dunois',k:'オルレアンを守る大将',t:'捕虜になったオルレアン公の、母のちがう弟。兄のいない町を、26歳くらいの若さで守っていた。このころは「オルレアンの私生児」とよばれ、のちにデュノワ伯となる。',ch:6,col:BL},
  suffolk:{n:'サフォーク伯',y:'William, Earl of Suffolk',k:'イングランド軍の大将',t:'包囲のはじめに総大将ソールズベリー伯がなくなったあと、タルボットたちとともに、包囲をつづけた。',ch:6,col:RD},
- glasd:{n:'グラスデール',y:'William Glasdale',k:'トゥレルを守る隊長',t:'橋のとりでトゥレルをまかされた、イングランドの騎士。ジャンヌのよびかけに、はげしい言葉で言い返した。',ch:6,col:RD}
+ glasd:{n:'グラスデール',y:'William Glasdale',k:'トゥレルを守る隊長',t:'橋のとりでトゥレルをまかされた、イングランドの騎士。ジャンヌのよびかけに、はげしい言葉で言い返した。',ch:6,col:RD},
+ kosyo:{n:'小姓ルイ',y:'Louis de Coutes',k:'ジャンヌの身のまわりの世話をする少年',t:'14〜15歳くらいの少年。小姓とは、主人のそばではたらく見習いのこと。のちに、この日あわてて起こされた話を語っている。',ch:7,col:BL},
+ talbot:{n:'タルボット',y:'John Talbot',k:'イングランド軍の大将',t:'フランスでおそれられた、勇ましい軍人。町の北と西のとりでの兵をひきいていた。このあとも、長く戦いつづける。',ch:7,col:RD}
 };
 const CHART=[
  {h:690,nodes:{charles4:[70,60],isabelle:[285,60],philippe:[70,235],edward:[285,235],furansu:[70,420],igirisu:[285,420],kisi:[70,600],yumi:[285,600]},rels:[
@@ -1136,7 +1159,13 @@ const CHART=[
   {a:'jeanne',b:'dunois',l:'出会う',ev:'hairu',t:'はじめは言い合いになった。けれどもデュノワは、このあと、ジャンヌをもっとも信じる仲間のひとりになる。'},
   {a:'suffolk',b:'glasd',l:'橋をまかせる',ev:'houi',t:'橋のとりでトゥレルは、グラスデールが守ることになった。'},
   {a:'jeanne',b:'glasd',l:'降参をよびかける',ev:'hairu',t:'ジャンヌは橋の上から、国へ帰るようによびかけた。答えは、ひどい悪口だった。'},
-  {a:'bedford',b:'philippe2',l:'意見が分かれる',ev:'nisin',t:'オルレアンをブルゴーニュ公にあずける話を、ベッドフォード公はことわった。フィリップは、兵を引きあげさせたという。'}]}
+  {a:'bedford',b:'philippe2',l:'意見が分かれる',ev:'nisin',t:'オルレアンをブルゴーニュ公にあずける話を、ベッドフォード公はことわった。フィリップは、兵を引きあげさせたという。'}]},
+ {h:560,nodes:{kosyo:[70,70],aulon:[285,70],jeanne:[180,240],dunois:[70,410],talbot:[285,410]},rels:[
+  {a:'kosyo',b:'jeanne',l:'世話をする',ev:'sanlu',t:'戦いが始まったことを知らせず、ジャンヌにしかられた。窓から旗を手わたした。'},
+  {a:'aulon',b:'jeanne',l:'守る',ev:'sanlu',t:'いそいでジャンヌによろいを着せ、いっしょに馬を走らせた。'},
+  {a:'jeanne',b:'dunois',l:'仲間になる',ev:'sanlu',t:'デュノワは、この日から、ジャンヌの力をはっきりとみとめるようになった。'},
+  {a:'jeanne',b:'talbot',l:'手紙を送る',ev:'yabumi',t:'ジャンヌは、とりでのイングランド軍に、国へ帰るよう3度も手紙を書いた。'},
+  {a:'dunois',b:'talbot',l:'戦う',ev:'sanlu',t:'タルボットは、サン・ルーを助けようと兵を出したが、町の軍にはばまれた。'}]}
 ];
 const EVENTS=[
  {id:'mura',ch:0,y:'14世紀',n:'村のくらし',img:'mura',t:'人びとの多くは農民だった。領主の土地で麦を作り、とれた麦の一部を、領主と教会におさめた。'},
@@ -1173,7 +1202,9 @@ const EVENTS=[
  {id:'hatajd',ch:5,y:'1429年 4月',n:'よろいと旗',img:'kobo:hata',t:'トゥールの町で、体に合わせたよろいと、白い旗が作られた。王の会計の記録に、職人にはらったお金がのこっている。'},
  {id:'houi',ch:6,y:'1428年 10月12日',n:'オルレアンの包囲',img:'torel',t:'イングランド軍がオルレアンの町をせめ、川にかかる橋の南のとりでトゥレルを取った。町のまわりに、つぎつぎにとりでがきずかれた。'},
  {id:'nisin',ch:6,y:'1429年 2月12日',n:'ニシンの戦い',img:'nisin',t:'オルレアンの軍が、イングランド軍の食べ物の荷をおそったが、荷車のかこみと長弓にやぶれた。荷の中に塩づけのニシンが多かったので、この名がついた。'},
- {id:'hairu',ch:6,y:'1429年 4月29日',n:'オルレアンに入る',b:1,img:'orle:yoru',t:'食べ物の荷が町にとどき、ジャンヌは夜、デュノワとならんで町へ入った。包囲が始まってから、およそ半年がたっていた。'}
+ {id:'hairu',ch:6,y:'1429年 4月29日',n:'オルレアンに入る',b:1,img:'orle:yoru',t:'食べ物の荷が町にとどき、ジャンヌは夜、デュノワとならんで町へ入った。包囲が始まってから、およそ半年がたっていた。'},
+ {id:'sanlu',ch:7,b:1,y:'1429年 5月4日',n:'サン・ルーのとりで',img:'sanru:ato',t:'東のとりでを、およそ3時間の戦いで取った。町の東の道が開き、食べ物や兵が入りやすくなった。イングランド軍の死者は100人あまり、捕虜は40人ほどだったという。'},
+ {id:'yabumi',ch:7,y:'1429年 5月5日',n:'さいごの手紙',img:'torel:ya',t:'キリスト教の祭りの日で、戦いは休みだった。ジャンヌは3通めの手紙を矢に結び、敵のとりでへ射させた。'}
 ];
 let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&(CH[ch].battle?SAVE.clear[CH[ch].battle]:((ch===0&&SAVE.seen.intro)||SAVE.seen['story'+ch]||chCleared(ch+1))));
@@ -1369,6 +1400,25 @@ const FALL6=[
  {sp:'dunois',right:1,t:'敵は、とりでへ引きあげた。みな、よくやった！'}
 ];
 const RAL6=[{sp:'jeanne',t:'こわがらないで！ 町の人が待っています。さあ、前へ！'}];
+const B7=[
+ {t:'とりでは、丸太のさくで、ぐるりとかこまれている。味方は、さくの前で足を止められ、傷つく者ばかりがふえていく。'},
+ {sp:'murabito',t:'さくをこわせ！ 丸太をたおせば、中へ入れるぞ！'}
+];
+const T7A=[
+ {t:'そのとき、うしろから、ひづめの音がひびいた。白い旗だ！'},
+ {sp:'jeanne',t:'にげないで！ とりでは、かならず取れます。わたしの旗についてきて！'}
+];
+const T7B=[
+ {sp:'talbot',right:1,t:'サン・ルーを見すてるな！ 北のとりでから兵を出せ。フランス軍を、うしろからつくのだ！'}
+];
+const T7C=[
+ {sp:'dunois',right:1,t:'敵の助けは、わたしたちが引き受けた！ あなたたちは、とりでを！'}
+];
+const CAPT7=[
+ {t:'味方が、教会の前へなだれこんだ。フランスの旗が、とりでの上に立つ。'},
+ {sp:'aulon',right:1,t:'取ったぞ！ サン・ルーは、われらのものだ！'}
+];
+const RAL7=[{sp:'jeanne',t:'もう少しです！ さくのむこうに、あと少しで手がとどきます！'}];
 const DUEL1=[
  {sp:'alencon',t:'王冠をかぶって戦うとは、よい度胸だ。その王冠、もらった！'},
  {sp:'henry_k',right:1,t:'この王冠がほしければ、フランスの王冠とこうかんだ！'}
@@ -1559,6 +1609,35 @@ const POST6=[
  {bg:'torel:yobu',sp:'glasd',pp:['glasd'],right:1,t:'だまれ、牛飼い娘！ つかまえたら、火あぶりにしてやるからな！'},
  {bg:'torel:yobu',t:'戦わずに終わらせたいという願いは、とどかなかった。軍の多くは、舟が足りずに川をわたれず、いったんブロワへもどっている。町は、その軍が来る日を待った。'}
 ];
+const CH7=[
+ {bg:'bou:mati',tag:['1429年 5月1日','ジャンヌのとまる家'],sp:'dunois',right:1,t:'ブロワへもどった軍を、わたしがつれてくる。それまで、町をたのみます。戦いは、始めないように。'},
+ {bg:'bou:mati',sp:'jeanne',t:'わかりました。でも、早くしてくださいね。待つのは、にがてなんです。'},
+ {bg:'orle:yoru',tag:['1429年 5月2日','オルレアンの町'],t:'ジャンヌは、馬で町のまわりを回り、敵のとりでを、自分の目でひとつひとつ見て歩いた。そのあとを、町の人が、ぞろぞろとついてくる。'},
+ {bg:'kawa:kou',tag:['1429年 5月4日 朝','オルレアンの外'],t:'5月4日。デュノワが、軍をつれてもどってきた。こんどは北の岸を、敵のとりでの目の前を通って進む。それなのに、イングランド軍は、だれも出てこなかった。'},
+ {bg:'bou',tag:['1429年 5月4日 昼','ジャンヌのとまる家'],pp:['kosyo'],t:'朝早くから軍をむかえに出たジャンヌは、つかれて、昼のひとねむりをしていた。家の中は、しんと静まりかえっている。'},
+ {bg:'bou:oki',sp:'jeanne',bgm:'battle',t:'起きて、ドーロン！ 声が、敵のところへ行けと言っています。……でも、どこへ？'},
+ {bg:'bou:oki',sp:'aulon',right:1,t:'外がさわがしい。東の門の方です。もう、戦いが始まっているようだ！'},
+ {bg:'bou:oki',sp:'jeanne',t:'ルイ！ フランス人の血が流れているのに、どうして教えてくれなかったの！ 馬を、早く！'},
+ {bg:'bou:oki',sp:'kosyo',right:1,t:'す、すみません！ ぼくも、知らなかったんです！'},
+ {bg:'bou:oki',ev:'sanlu',t:'大将たちは、ジャンヌに知らせないまま、東のとりでサン・ルーをせめていた。ジャンヌは馬にとび乗り、わすれた旗を2階の窓から受け取ると、石だたみに火花をちらして、かけ出した。'},
+ {bg:'sanru:kega',tag:['1429年 5月4日 午後','東の門の外'],t:'門の外で、ジャンヌの馬が止まった。傷ついた味方が、つぎつぎに運ばれてくる。'},
+ {bg:'sanru:kega',sp:'jeanne',bgm:'senate',t:'……フランス人の血を見ると、髪がさか立つ思いがします。'},
+ {bg:'sanru:kega',bgm:'senate',t:'旗をかかげて走ってきたジャンヌにとって、これが、はじめて見る本当の戦場だった。'},
+ {bg:'sanru',tag:['1429年 5月4日 午後','サン・ルーのとりで'],sp:'murabito',right:1,t:'だめだ、さくが高すぎる！ 上から矢がふってくるぞ。引け、引けえ！'},
+ {bg:'sanru',sp:'aulon',right:1,t:'味方が、くずれはじめています。ここで引いたら、うしろから、ねらいうちにされますぞ！'}
+];
+const POST7=[
+ {bg:'sanru:ato',tag:['1429年 5月4日 夕方','サン・ルーのとりで'],t:'およそ3時間の戦いのすえ、とりでは落ちた。包囲が始まってから、オルレアンが敵のとりでを取ったのは、これがはじめてである。'},
+ {bg:'sanru:ato',sp:'dunois',right:1,t:'知らせずに始めて、すまなかった。あなたが旗を見せたとたん、にげかけた兵が、向きを変えた。……あんなことは、見たことがない。'},
+ {bg:'sanru:fuku',tag:['1429年 5月4日 夕方','とりでの教会'],sp:'murabito',t:'教会のおくに、神父が何人もかくれていました！ ……いや、待てよ。こいつら、くつが兵士のものだぞ！'},
+ {work:'sinpu'},
+ {bg:'bou:yoru',tag:['1429年 5月4日 夜','ジャンヌのとまる家'],bgm:'senate',t:'町じゅうの鐘が、勝利をいわって鳴りひびいた。けれども、ジャンヌは部屋で泣いていた。'},
+ {bg:'bou:yoru',sp:'jeanne',bgm:'senate',t:'イングランドの人たちも、たくさん死にました。お祈りをする時間も、なかったんです……。'},
+ {bg:'bou:yoru',sp:'pasq',right:1,bgm:'senate',t:'では、その人たちのためにも、いっしょに祈りましょう。'},
+ {bg:'torel:ya',tag:['1429年 5月5日','橋の上'],ev:'yabumi',pp:['talbot'],t:'つぎの日は、キリスト教の大切な祭りの日。戦いは休みになった。ジャンヌは、3通めの手紙を書かせ、矢に結んで、敵のとりでへ射させた。'},
+ {bg:'torel:ya',sp:'jeanne',t:'読みなさい、知らせです！ 手紙は、これが最後です！'},
+ {bg:'torel:ya',t:'返ってきたのは、ひどい悪口だけだった。ジャンヌは涙を流し、それから、顔を上げた。のこるは、川のむこう。橋のとりで、トゥレルである。'}
+];
 /* 絵：丘の戦い */
 const OKA2D=i=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#a8cfe6"/><path d="M0 50 Q30 34 100 58 V70 H0Z" fill="#8aa858"/>${i}</svg>`;
 const YM2D=(x,y,c='#6a8a4a')=>`<g transform="translate(${x} ${y})"><path d="M-3 0 v-9 h6 v9z" fill="${c}"/><circle cy="-12" r="3" fill="#e2b48c"/><path d="M-3.4 -12.5 a3.4 3.4 0 0 1 6.8 0z" fill="#8a949c"/><path d="M6 -18 q6 9 0 18" stroke="#8a5a2a" stroke-width="1.5" fill="none"/></g>`;
@@ -1689,6 +1768,13 @@ WORKS.watasu=async function(){const W=$('#wk');W.classList.add('on');const D='<d
   {k:'kawa',n:'町の前で、荷車ごと川へ入る',svg:KW2D(`<path d="M62 62 V38" stroke="${Y}" stroke-width="3" fill="none"/><path d="M56 44 q3 -3 6 0 t6 0 M56 48 q3 -3 6 0 t6 0" stroke="#fff" stroke-width="1.6" fill="none"/>`)}],
   {hasi:'橋の入り口には、敵のとりでトゥレルがある。そのうえ、橋はとちゅうでこわれている。',kawa:'ロワール川は広く、春は水も多い。荷車も牛も、流されてしまう。'});
  await wkOk(D,'それしかない！','川上なら、敵のとりでは東に1つだけ。包囲のあみには、まだ、すきまがあった。');W.classList.remove('on');};
+WORKS.sinpu=async function(){const W=$('#wk');W.classList.add('on');const D='<div class="wkday">とりでの教会</div>';
+ await wkAsk(D,'神父の服を着た、敵の兵をどうする？','教会にあった服を着て、神父のふりをしていたらしい。味方の兵は、なかまを殺されて、いきり立っている。武器は、もう持っていない。',[
+  {k:'yaru',n:'だまそうとしたばつに、ここで切る',svg:YO2D('<path d="M50 8 V44 M38 38 h24 M50 44 v10" stroke="#8a929a" stroke-width="5"/>')},
+  {k:'nige',n:'そのまま、とりでの外へにがす',svg:YO2D('<path d="M20 58 V20 h22 v38z" fill="#6a4c2c"/>'+HT2D(66,34,'#e8e0cc','#5a4636',0,1)+'<path d="M78 34 h12 l-5 -5 M90 34 l-5 5" stroke="#2a1c10" stroke-width="2.6" fill="none"/>')},
+  {k:'ok',n:'捕虜にして、町へつれて帰る',svg:YO2D(HT2D(32,34,'#e8e0cc','#5a4636',0,1)+HT2D(54,34,'#c4ccd4','#5c3c26',0,1)+'<path d="M72 58 V32 h20 v26z M72 32 l10 -12 l10 12z" fill="#cfc6b2"/>')}],
+  {yaru:'武器をすてた人を殺すのは、戦いではない。ジャンヌが、いちばんきらうことだ。',nige:'となりのとりでへもどって、また矢を射てくる。つぎに傷つくのは、町の人かもしれない。'});
+ await wkOk(D,'命を助ける！','「教会の人から、何かをうばってはいけません」 ジャンヌは、わざとそう言ってかばい、自分のとまる家まで、無事に送りとどけさせたという。');W.classList.remove('on');};
 /* 上から見た野の図 */
 const NO2D=i=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#b0a468"/>${i}</svg>`;
 const MO=(l)=>l.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#4a7a3a"/><circle cx="${x+3}" cy="${y-3}" r="4" fill="#5f9444"/>`).join('');
@@ -1775,6 +1861,34 @@ function decorOR(g){
  /* とりで サン・ルー */{const p=wp(6,3),q=wp(7,4),cx=(p.x+q.x)/2,cz=(p.z+q.z)/2;ad(mesh(box(1.86,.5,1.86),M('#8a7650'),0,.25,0),cx,0,cz);for(const [x,z,r] of [[0,-.86,0],[0,.86,0],[-.86,0,Math.PI/2],[.86,0,Math.PI/2]]){const f=new THREE.Group();for(let i=0;i<9;i++){cy(f,.075,.085,.72,i%2?'#7a5a36':'#6a4c2c',-.8+i*.2,.36,0,0,0,0,6);const t=mesh(cone(.078,.16,6),M('#8a6a42'),-.8+i*.2,.8,0);f.add(t);}ad(f,cx+x,.3,cz+z,r);}ad(kyokai(),cx+.15,.45,cz+.1,0,.62);ad(hata('en'),cx-.6,.5,cz+.45,0,1.25);ad(hata('sg'),cx+.35,.5,cz+.6,0,1.1);}
  for(let i=0;i<46;i++)ad(rnd()<.25?pine(rr(1.2,1.7)):zoki(rr(1.2,1.9)),rr(W/2+.7,W/2+8),0,rr(-H/2-2,H/2+4));for(let i=0;i<10;i++)ad(zoki(rr(1.2,1.7)),rr(-W/2+2,W/2),0,rr(H/2+1.2,H/2+4));
  ad(kogu(),-W/2-1.2,-.1,2.6,.15,.95);ad(kogu(),-W/2-2.4,-.1,.2,.05,.95);ad(kogu(),-W/2+.6,-.1,H/2-.9,.6,.8);
+}
+/* ---------- 第7章 サン・ルー：さくをこわして、とりでを取る ---------- */
+const MAPSL=['FQQQQQQF','FQzzzzQF','FYPPPPYF','PYPPPPYP','PQYYYYQP','PoooooPP','PPPPPPPP','PPPPPPPF','FPPPPPPP','PPPPPPPP'];
+function mkUnitsSL(){
+ const R=o=>bu(Object.assign({side:'r',ban:null},o));
+ const a=[R({id:'m1',name:'オルレアンの町の兵',sk:'mil',ban:'or',x:2,y:6,mhp:26,atk:8,def:5,mov:4}),R({id:'m2',name:'オルレアンの町の兵',sk:'mi2',x:4,y:6,mhp:26,atk:8,def:5,mov:4}),R({id:'k1',name:'フランスの騎士',sk:'fsh',ban:'fr',x:5,y:7,mhp:27,atk:9,def:5,mov:4}),R({id:'k2',name:'フランスの騎士',sk:'fs3',x:1,y:7,mhp:27,atk:9,def:5,mov:4}),R({id:'g1',name:'弓兵',sk:'fy',x:3,y:7,mhp:20,atk:6,def:3,mov:4,pila:7,sling:true}),
+  enH('e1',3,5,{mhp:15}),enH('e2',5,5,{mhp:15}),enH('e3',3,3,{mode:'hold'}),enH('e4',4,2,{mode:'hold'}),bu({side:'e',ban:'en',id:'tc',name:'とりでの隊長',sk:'eca',big:1,ld:1,x:3,y:2,mhp:24,atk:8,def:5,mov:3,mode:'hold'}),enY('y1',2,3,{mhp:12,bow:3}),enY('y2',5,3,{mhp:12,bow:3})];
+ a.forEach(u=>{u.hp=u.mhp;if(u.id==='m1'||u.id==='m2')u.hp-=5;u.done=false;u.gone=false;});return a;
+}
+async function turnSL(){
+ const t=F.turn;S.busy=true;const R=(o,alt)=>spawnU(bu(Object.assign({side:'r',ban:null},o)),alt),E=(u,alt)=>spawnU(u,alt);
+ if(t===2){await talk(T7A);R({id:'hero',ld:1,noatk:1,name:'ジャンヌ',sk:'jdr',cav:1,col:'white',deco:1,ban:'jd',x:3,y:9,mhp:26,atk:0,def:5,mov:5},[[4,9],[2,9],[5,9]]);R({id:'au',name:'ドーロン',sk:'auk',big:1,x:4,y:9,mhp:28,atk:9,def:5,mov:4},[[5,9],[2,9],[1,9]]);R({id:'k3',name:'フランスの騎士',sk:'fs2',x:2,y:9,mhp:24,atk:9,def:5,mov:4},[[1,9],[5,9],[6,9]]);}
+ if(t===5){await talk(T7B);E(enH('f1',0,7,{mhp:15}),[[0,6],[0,9],[1,8]]);E(enH('f2',0,9,{mhp:15}),[[1,9],[0,6],[1,8]]);}
+ if(t===6){await talk(T7C);R({id:'du',name:'デュノワ',sk:'duk',cav:1,col:'black',deco:1,ban:'or',x:6,y:9,mhp:28,atk:9,def:5,mov:5},[[7,9],[5,9],[7,8]]);R({id:'k4',name:'フランスの騎士',sk:'fkn',cav:1,col:'bay',x:7,y:9,mhp:22,atk:8,def:5,mov:5},[[7,8],[5,9],[6,8]]);}
+ if(t===13)await talk([{sp:'dunois',right:1,t:'日がかたむいてきた。あと2ターンで、暗くなってしまうぞ！'}]);
+ if(t===15){await lose(BD.bLose);return;}
+ S.busy=false;render();
+}
+function decorSL(g){
+ const np=o=>o.traverse(q=>q.userData.noPick=1),ad=(o,x,y,z,r=0,c=1)=>{place(o,x,y,z,r,c);np(o);g.add(o);return o;};
+ const sk=(n,w,h=.78)=>{const f=new THREE.Group();for(let i=0;i<n;i++){const u=-w/2+w*(i+.5)/n;cy(f,w/n*.42,w/n*.47,h,i%2?'#7a5a36':'#6a4c2c',u,h/2,0,0,0,0,6);f.add(mesh(cone(w/n*.43,.17,6),M('#8a6a42'),u,h+.08,0));}return f;};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if(c==='Y'){const q=new THREE.Group();const s=sk(5,.98);const side=x===1||x===6;s.rotation.y=side?Math.PI/2:0;q.add(s);for(const v of [.25,.52]){const b=side?bx(q,.05,.05,.98,'#8a6a42',.1,v,0):bx(q,.98,.05,.05,'#8a6a42',0,v,.1);}q.position.set(p.x,0,p.z+(side?0:.2));np(q);g.add(q);STK[key(x,y)]=q;}
+  if(c==='Q'&&y===4){ad(sk(5,.98,1.0),p.x,0,p.z+.2);ad(mesh(box(.86,.5,.7),M('#8a7650'),0,.25,0),p.x,0,p.z);}
+  if(c==='o')for(let k=0;k<2;k++){const m=mesh(box(.96,.02,.16),M('#5a4a30'),p.x,.01,p.z-.2+k*.4,false);np(m);g.add(m);}}
+ for(let x=1;x<7;x++){const p=wp(x,0);ad(sk(5,.98,1.05),p.x,0,p.z-.3);}for(const x of [1,6]){const p=wp(x,1);const s=sk(5,.98,.95);ad(s,p.x,0,p.z,Math.PI/2);}
+ ad(kyokai(),.1,0,-H/2+.45,0,.92);ad(maruto(1.7,.4,'#6a5a4a'),-1.7,0,-H/2+.55);ad(hata('en'),-1.7,1.7,-H/2+.55,0,1.1);ad(maruto(1.4,.36,'#6a5a4a'),1.85,0,-H/2+.55);ad(tento('#e8e0cc','#8a3a30'),2.3,0,-H/2+1.5,0,.55);
+ for(let i=0;i<62;i++){const s=i%2?1:-1;ad(rnd()<.25?pine(rr(1.2,1.8)):zoki(rr(1.2,1.9)),s*rr(W/2+.6,W/2+8),0,rr(-H/2-6,H/2+3));}for(let i=0;i<14;i++)ad(zoki(rr(1.3,1.9)),rr(-4,4),0,rr(-H/2-6,-H/2-1.4));
+ for(const [x,z,r,h] of [[-12,-28,8,4],[3,-31,9,4.4],[14,-29,7,4]])hillAt(g,x,z,r*1.5,h*.7,'#8aa274',.5);
 }
 function spawnU(o,alt=[]){for(const [x,y] of [[o.x,o.y],...alt]){if(U.some(u=>!u.gone&&u.x===x&&u.y===y))continue;Object.assign(o,{x,y,hp:o.mhp,done:false,gone:false});if(o.side==='r')o.shield=false;U.push(o);mkUnitEl(o);pop(o,o.side==='r'?'かけつけた！':'打って出た！','s');return true;}return false;}
 const RIVT=c=>c==='R'||c==='w';
@@ -1957,7 +2071,7 @@ function panel(){
   h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">${u.cata?'石を飛ばす':'矢を射る'}（残り${u.pila}）</button>`:''}${BD.rally&&u.id==='hero'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?`<button data-a="rally" class="go2">${BD.rallyLabel||'名を呼んで励ます'}</button>`:''}${BD.sally&&u.id==='hero'&&!F.sallied?'<button data-a="sally" class="go2">門を開いて打って出る</button>':''}${BD.feint&&u.id===(BD.feintBy||'hero')&&!F.feinted?'<button data-a="feint" class="go2">退くふりをする</button>':''}${BD.stakes&&adjStk(u).length?'<button data-a="stake" class="go2">'+(BD.stakeN||'杭を抜く')+'</button>':''}${mudT(u)?'<button data-a="mud" class="go2">水と泥を流す</button>':''}<button data-a="wait">待機</button>${S.noUndo?'':'<button data-a="undo">もどる</button>'}</div>`;}
  else if(S.mode==='tgt')h=(S.tgt?fc(S.sel,S.tgt,S.act):info(S.sel)+'<div class="pm">ねらう敵をタップ</div>')+`<div class="ab">${S.tgt?'<button data-a="ok">決定</button>':''}<button data-a="back">もどる</button></div>`;
  else if(S.mode==='sel')h=info(S.sel)+'<div class="ab"><button data-a="cancel">えらび直す</button></div>';
- else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${TX[MAP[S.look.y][S.look.x]]}</span></div>`;
+ else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${(BD.tx||{})[MAP[S.look.y][S.look.x]]||TX[MAP[S.look.y][S.look.x]]}</span></div>`;
  else h='<div class="pm">部隊をタップして動かそう</div>';
  $('#panel').innerHTML=h;
 }
@@ -2216,9 +2330,20 @@ const CH=[
  {short:'第6章',sub:'第6章',name:'オルレアンへ',year:'1428年 10月〜1429年 4月',pre:CH6,battle:'orle',post:POST6,
   did:'ジャンヌたちは、川上で舟に荷をのせ、敵のとりでの前を通って、うえに苦しむオルレアンの町へ食べ物をとどけた。',
   learn:'包囲された町が本当におそれるのは、敵の剣よりも、食べ物と望みがなくなること。荷車がとどけたのは麦や肉だったが、町の人は「助けが来た」という気持ちで、もう一度立ち上がる力を取りもどした。',
-  next:'つぎの章：サン・ルーのとりで（準備中）'}
+  next:'つぎの章：サン・ルーのとりで'},
+ {short:'第7章',sub:'第7章',name:'サン・ルーのとりで',year:'1429年 5月1日〜5日',pre:CH7,battle:'sanlu',post:POST7,
+  did:'ジャンヌは、知らされずに始まった戦いへかけつけ、くずれかけた味方を立ち直らせた。オルレアンの東のとりでサン・ルーを取り、町への道を開いた。',
+  learn:'ジャンヌは、剣をふるって強かったわけではない。「もうだめだ」と思った人たちの前に、にげずに立ちつづけた。そして戦いのあと、敵の死にも涙を流した。勇気とやさしさは、同じ人の中に、いっしょにあった。',
+  next:'つぎの章：トゥレル（準備中）'}
 ];
 const BATTLES={
+ sanlu:{id:'sanlu',pside:'フランス軍',name:'サン・ルーのとりで',era:'1429年5月',par:9,map:MAPSL,pre:B7,units:mkUnitsSL,decor:decorSL,onTurn:turnSL,capt:'z',captN:2,captPop:'教会の前に着いた',captT:CAPT7,stakes:true,stakeN:'さくをこわす',stakeP:'さくをこわした！',winH:'とりでを取った',gcol:'#86a458',minR:.35,
+  bLose:'日がくれて、とりでを取れなかった',bHist:'<b>この時代</b>夜は、味方と敵の見分けがつかない。そのため、日がくれると、戦いをやめて引きあげるのがふつうだった。',eauraT:'隊長のはげまし',rally:true,rallyLabel:'旗をかかげる',rallyTalk:RAL7,
+  tn:{P:'野原',F:'林',Q:'高いさく',Y:'丸太のさく',o:'空堀',z:'教会の前'},top:{Q:['#8a7650','#867250'],Y:['#8a7a52','#86764e'],o:['#75603e','#705b3a'],z:['#e2cf96','#ddc98f']},
+  tx:{Q:'通れない。こわせない',Y:'通れない。となりから「さくをこわす」ことができる',o:'進みにくい・守-1',z:'味方の2部隊が入ると勝ち'},
+  note:'丸太のさくのとなりへ行くと、「さくをこわす」ことができる（その部隊の行動は終わる）。こわれた所から中へ入り、おくの「教会の前」（黄色いマス）に2部隊が着けば勝ち。長弓兵は、さくの中から3マス先まで射てくる。空堀の中では、守りが弱くなる。戦いのとちゅうで、敵にも味方にも、助けが来る。15ターンめには日がくれて、負けになる。',
+  goal:['「教会の前」（黄色いマス）に、2部隊を入れる（敵をすべて退けても勝ち）','ジャンヌ（金の輪）が退く／15ターンめに日がくれる'],
+  fail:{unrest:{lines:[{bg:'sanru:kega',tag:['','東の門の外'],sp:'dunois',right:1,t:'とりでは取った。だが、傷ついた者が多すぎる……。これでは、つぎのとりでをせめられない。'}],msg:'とりでは取ったものの、のこった兵はわずかだった。これでは、包囲をやぶれない。',hist:'じっさいの戦いは、およそ3時間つづいた。フランス軍の損害は、それほど多くなかったといわれる。'},senate:{lines:[{bg:'sanru:kega',tag:['','東の門の外'],sp:'dunois',right:1,t:'日が落ちる。敵の助けが、大軍になってもどってくるぞ！'}],msg:'さくの前で手間どるあいだに、北のとりでから、敵の大軍が着いてしまった。',hist:'じっさいには、助けに来たイングランド兵は、町から出た軍を見て引き返している。'}}},
  orle:{id:'orle',pside:'フランス軍',name:'オルレアンへの道',era:'1429年4月',par:8,map:MAPOR,pre:B6,units:mkUnitsOR,decor:decorOR,onTurn:turnOR,needCapt:true,winH:'とどけた！',gcol:'#86a858',
   vipAt:'u',onVip:async()=>{},vipLose:'食べ物の荷車を守れなかった',vipHist:'<b>この時代</b>城壁の高い町は、力ずくでは、なかなか落とせない。だから、かこんで食べ物の道をふさぎ、相手がうえて降参するのを待った。守る側にとって、食べ物は兵士と同じくらい大切だった。',fallT:FALL6,eauraT:'大将のはげまし',rally:true,rallyLabel:'旗をかかげる',rallyTalk:RAL6,
   tn:{P:'野原',F:'林',R:'ロワール川',Q:'城壁・とりで',u:'町の門'},top:{Q:['#a89a7c','#a49678']},
@@ -2240,7 +2365,7 @@ const FAIL={
   seal:'陣',from:'味方の陣で',title:'敵に助けの兵が着いた',msg:'戦いが長引くあいだに敵の数がふくれあがり、引き上げるしかなくなった。',hist:'',tip:'目安のターン数を意識して、すばやく勝とう。'}
 };
 const LOSEH='<b>この時代</b>王や大将は、自分も戦場に立って戦った。王がたおれたり、つかまったりすると、国ぜんたいが大きな打撃をうけた。1356年には、フランス王が戦いで捕虜になっている。';
-const LOSETIP={orle:'荷車だけを先に行かせないこと。デュノワと騎士で道の敵をかこみ、長弓兵には、早くとなりまで近づこう。荷車は、敵からはなれた川ぞい（左がわ）を通すと安全だ。',azin:'長弓兵は、杭の列から動かさずに、近づく敵を毎ターン射よう。まん中の2マスは、ヨーク公とカモイズ卿でふさぐ。ヘンリー5世は、そのうしろに置くと、となりの味方の攻撃が強くなる。'};
+const LOSETIP={sanlu:'まず、さくの外にいる敵を2部隊でかこもう。そのあと、2か所以上のさくを同時にこわすと、敵の守りが分かれる。ジャンヌは、うしろから来る敵に近づけず、せめる味方のとなりに置こう。',orle:'荷車だけを先に行かせないこと。デュノワと騎士で道の敵をかこみ、長弓兵には、早くとなりまで近づこう。荷車は、敵からはなれた川ぞい（左がわ）を通すと安全だ。',azin:'長弓兵は、杭の列から動かさずに、近づく敵を毎ターン射よう。まん中の2マスは、ヨーク公とカモイズ卿でふさぐ。ヘンリー5世は、そのうしろに置くと、となりの味方の攻撃が強くなる。'};
 function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">${BD.winH?'目標':'勝利'}</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p>${BD.note?'<p class="sm">'+BD.note+'</p>':''}<p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、負けになる。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・待機</span></div>`,[[bt,'ok']]);}
 let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('jeanne_v1')||'{}'));}catch(e){}
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});
