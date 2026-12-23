@@ -11,7 +11,7 @@ async def main():
       await pg.evaluate(f"()=>{{window.__show({bg});window.__fin();window.__works.{w}();}}");await pg.wait_for_timeout(1800)
       while await pg.locator('#wk.on').count():
         await pg.screenshot(path=f'/tmp/q{n}.png');n+=1
-        await pg.evaluate("()=>(document.querySelector('#wk .opt[data-v=ok]')||document.querySelector('#wk .wkgo')).click()");await pg.wait_for_timeout(1500)
+        await pg.evaluate("()=>(document.querySelector('#wk .opt[data-v=ok]')||document.querySelector('#wk .wkgo'))?.click()");await pg.wait_for_timeout(1500)
         if n>12:break
     print(n);await b.close()
 asyncio.run(main())
