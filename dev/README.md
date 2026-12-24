@@ -60,7 +60,8 @@ python3 tests/rec.py
 
 ## 曲（`../bgm/`）
 - `kengen.mp3`＝語り「顕現」（The Prelate's Ledger）、`sento.mp3`＝戦闘「戦闘」（Liturgy of Blades）。終わりの約2秒の無音を切ってある。
-- `marble`（`bgm:'senate'` の静かな場面）・`victory`・`defeat` は、前のゲームの曲を仮に使用。
+- `marble`（曲名「政敵」、`bgm:'senate'`）は、**本来味方の人が、かげでジャンヌと反対に動く場面だけ**に使う（km さん、12/24）。静かな場面には使わない。
+- `victory`・`defeat` は、前のゲームの曲を仮に使用。
 - 曲が鳴るのは GitHub Pages だけ（アーティファクトには曲を入れていない）。
 
 ## 章を1つ足す手順
