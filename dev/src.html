@@ -218,7 +218,11 @@ function applyOffset(){
 addEventListener('resize',resize);
 
 const GC={};const geo=(k,f)=>GC[k]||(GC[k]=f());
-const MC={};const M=(c,o)=>{const k=c+(o?JSON.stringify(o):'');return MC[k]||(MC[k]=new THREE.MeshPhongMaterial(Object.assign({color:c,flatShading:true,shininess:3},o||{})));};
+/* 昼の外の場面で、地面にうすい雲のかげを流す（UD=場面の昼かげん, UT=時刻） */
+const UD={value:0},UT={value:0},dayP=m=>{m.onBeforeCompile=s=>{s.uniforms.uDay=UD;s.uniforms.uT=UT;
+ s.vertexShader='varying vec3 vWp;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+ s.fragmentShader='uniform float uDay,uT;varying vec3 vWp;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if(uDay>0.){vec2 q=vWp.xz+vec2(uT*.1,uT*.03);float c=sin(q.x*.62+q.y*.23+1.3)*sin(q.y*.55-q.x*.2+.4)+.45*sin(q.x*.27-q.y*.43+2.);diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.74,.81,.88),vec3(1.,.985,.93),smoothstep(-.45,.5,c)),uDay*(1.-smoothstep(.2,.7,vWp.y)));}');};return m;};
+const MC={};const M=(c,o)=>{const k=c+(o?JSON.stringify(o):'');return MC[k]||(MC[k]=dayP(new THREE.MeshPhongMaterial(Object.assign({color:c,flatShading:true,shininess:3},o||{}))));};
 const BM=(c,o)=>{const k='b'+c+(o?JSON.stringify(o):'');return MC[k]||(MC[k]=new THREE.MeshBasicMaterial(Object.assign({color:c},o||{})));};
 function mesh(g,m,x=0,y=0,z=0,sh=true){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;return o;}
 const box=(w,h,d)=>geo(`b${w},${h},${d}`,()=>new THREE.BoxGeometry(w,h,d));
@@ -244,7 +248,7 @@ function fire(s=1){const g=new THREE.Group();const a=new THREE.Mesh(cone(.14,.5,
 function water(w,d,c='#3f86b8'){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d,1,1).rotateX(-Math.PI/2),new THREE.MeshPhongMaterial({color:c,shininess:90,specular:'#cfe6ff',transparent:true,opacity:.92}));m.receiveShadow=true;return m;}
 function ground(col,size=90,bump=.15,seg=46){const g=new THREE.PlaneGeometry(size,size,seg,seg).rotateX(-Math.PI/2);const p=g.attributes.position,cols=[],c=new THREE.Color(col),t=new THREE.Color();
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);p.setY(i,d<9?0:rr(0,bump)*(Math.min(d,20)-9)/6);t.copy(c).offsetHSL(0,0,rr(-.03,.03));cols.push(t.r,t.g,t.b);}
- g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:2}));m.receiveShadow=true;return m;}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();const m=new THREE.Mesh(g,dayP(new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:2})));m.receiveShadow=true;return m;}
 function sky(top,hor,bot){const g=new THREE.SphereGeometry(150,16,12);const p=g.attributes.position,cols=[],a=new THREE.Color(top),b=new THREE.Color(hor),c=new THREE.Color(bot||hor),t=new THREE.Color();
  for(let i=0;i<p.count;i++){const y=p.getY(i)/150;if(y>0)t.copy(b).lerp(a,Math.pow(y,.6));else t.copy(b).lerp(c,Math.min(1,-y*3));cols.push(t.r,t.g,t.b);}
  g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));return new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false}));}
@@ -684,7 +688,15 @@ function petals(g,n=40,c='#f8d4dc',R=5){const p=[],b=[];for(let i=0;i<n;i++){p.p
 const HL=-Math.PI/2,HR=Math.PI/2;
 const PH=(g,keys)=>{const o={};keys.forEach(k=>{o[k]=new THREE.Group();g.add(o[k]);});return o;};
 const put=(g,s,x,z,r,c=1.42,y=0)=>{const m=place(typeof s==='string'?soldier(s):s,x,y,z,r,c);m.userData.b=rnd()*6;m.userData.y0=y;g.add(m);return m;};
-const dayL=(g,o={})=>lights(g,Object.assign({hs:'#f0f8ff',hg:'#5a6a3a',hi:.64,sc:'#fff2d6',si:.85,sp:[-6,10,5],sr:9},o));
+/* 昼の外の光。場面からは前と同じ数で明るさを決め、ここで日なたを強く・日かげを暗く青くする */
+const KUMO=[[-34,21,-72,30,7],[-8,27,-74,38,8],[26,19,-70,26,6],[44,28,-72,34,9],[8,14,-76,30,4]];
+function dayL(g,o={}){const d=lights(g,Object.assign({hs:'#cfe0ff',hg:'#66703c',hi:.64,sc:'#ffeabf',si:.85,sp:[-6,10,5],sr:9},o)),h=g.children.find(q=>q.isHemisphereLight);g.userData.day=1;
+ const kf=(l,f)=>{let r=l.intensity;Object.defineProperty(l,'intensity',{get:()=>f(r),set:v=>{r=v;},configurable:true});return()=>r;};
+ const raw=kf(d,v=>v>=.6?v*1.17:v);kf(h,v=>v>=.54?v*.7:v*.9);g.userData.sun=raw;
+ const add=(t,x,y,z,w,hh,o2,add)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),new THREE.MeshBasicMaterial({map:softTex('maru'),transparent:true,opacity:0,depthWrite:false,fog:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}));m.position.set(x,y,z);m.renderOrder=-1;m.frustumCulled=false;m.onBeforeRender=()=>{const k=Math.max(0,Math.min(1,(raw()-.42)/.3));m.material.opacity=o2*k;m.material.color.copy(d.color).lerp(KW,.45);if(!add)m.position.x=x+((clock*.12+30)%60-30)*.4;};g.add(m);};
+ for(const [x,y,z,w,hh] of KUMO){add(0,x,y,z,w*.8,hh,.5);add(0,x+w*.16,y+hh*.2,z+.5,w*.42,hh*.95,.45);}
+ add(0,(d.position.x<0?-1:1)*34,14,-68,70,44,.15,1);return d;}
+const KW=new THREE.Color('#ffffff');
 const kusa=(g,n=50,c=['#8fb85a','#c8c868'])=>{for(let i=0;i<n;i++)g.add(mesh(cone(.05,.2,4),M(c[i%3?0:1]),(i%2?1:-1)*rr(1,6),.08,rr(-5,3.2),false));};
 /* 遠くのなだらかな丘 */
 function okaRow(g,n,z0,z1,x0,x1,col){for(let i=0;i<n;i++)hillAt(g,x0+(x1-x0)*i/(n-1)+rr(-2,2),rr(z0,z1),rr(9,15),rr(1.6,3.2),col,.5);}
@@ -815,12 +827,21 @@ function scKi(){seed=741;const g=new THREE.Group();g.add(sky('#6ab0e8','#f6f2dc'
  const a=put(g,'jg',-.42,.75,HL-.6,1.22),b=put(g,'hau',.45,.7,HR+.6,1.2),c=put(g,'men',.05,-.55,Math.PI,1.18),d=put(g,'bo',1.15,-.4,HR+.4,1.1);const w=water(1.3,.8,'#6ab0d0');w.position.set(-1.35,.03,-.9);g.add(w);for(let i=0;i<9;i++){const q=i/9*Math.PI*2;g.add(place(rock(.28,'#a8a498'),-1.35+Math.cos(q)*.7,0,-.9+Math.sin(q)*.46));}
  const e=put(g,'rom',-.3,-.2,.1,1.42),f=put(g,'jac',.6,-.5,.0,1.48);const cams={base:[0,1.0,-.7,-.35,1.0,6.0],haha:[0,1.05,-1.2,.3,1.0,6.0],sho:[0,.95,-.7,-.3,.95,5.6]};const s1=put(g,'hu2',-.4,.8,HL-.55,1.4),s2=put(g,'man',.5,.65,HR+.5,1.46),s3=put(g,'h4',1.25,-.4,HR+.5,1.42);return scRet({g,fog:['#eef2dc',18,95],cams,on(v){const h=v==='haha'||v==='sho',sh=v==='sho';[s1,s2,s3].forEach(o=>vis(o,sh));[a,b,c,d,FL].forEach(o=>vis(o,!h));vis(e,v==='haha');vis(f,v==='haha');},update(t){[a,b,c,d].forEach((m,i)=>{m.rotation.z=Math.sin(t*2+i)*.03;});}});}
 /* 父の庭：夏の昼。右に教会 */
-function scNiwa(){seed=751;const g=new THREE.Group();g.add(sky('#5aa4e8','#fff6dc','#8aa060'));dayL(g,{sc:'#fff0c8',si:.9,sp:[7,9,1]});flatGround(g,'#8cb856');g.add(ground('#8cb856',90,.18,40));g.add(place(ie(2),-1.9,0,-3.0,.45,1.6));g.add(place(kyokai(),2.0,0,-6.0,-.3,1.7));for(let i=0;i<22;i++)g.add(place(zoki(rr(1.5,2.4)),(i%2?1:-1)*rr(5,14),0,rr(-22,-4)));okaRow(g,7,-56,-48,-38,38,'#8aa88a');
+function scNiwa(){seed=751;const g=new THREE.Group();const SK=sky('#5aa4e8','#fff6dc','#8aa060');g.add(SK);const sun=dayL(g,{sc:'#fff0c8',si:.9,sp:[7,9,1]}),hemi=g.children.find(o=>o.isHemisphereLight);flatGround(g,'#8cb856');g.add(ground('#8cb856',90,.18,40));g.add(place(ie(2),-1.9,0,-3.0,.45,1.6));g.add(place(kyokai(),2.0,0,-6.0,-.3,1.7));for(let i=0;i<22;i++)g.add(place(zoki(rr(1.5,2.4)),(i%2?1:-1)*rr(5,14),0,rr(-22,-4)));okaRow(g,7,-56,-48,-38,38,'#8aa88a');
  for(let r=0;r<4;r++){g.add(mesh(box(2.6,.09,.34),M('#6a4e34'),.35,.02,-.5-r*.62,false));for(let i=0;i<8;i++){const k=r%2;const m=mesh(k?geo('ic1',()=>new THREE.IcosahedronGeometry(1,0)):cone(.09,.26,6),M(k?'#6ab04a':'#4f9a3e'),-.75+i*.32,.14,-.5-r*.62);if(k)m.scale.set(.12,.1,.12);g.add(m);}}
  for(let i=0;i<9;i++){g.add(mesh(box(.06,.5,.06),M('#8a6a44'),-1.6+i*.5,.25,-3.1));}for(const y of [.2,.4])g.add(mesh(box(4.1,.05,.03),M('#9a7a50'),.4,y,-3.08));
  const J=put(g,'jg',-.2,.75,HL-.45,1.3);{const b=new THREE.Group();cy(b,.13,.1,.12,'#b8904e',0,.06,0);for(let i=0;i<4;i++)sp(b,.045,'#6ab04a',Math.cos(i*1.6)*.05,.14,Math.sin(i*1.6)*.05);place(b,-.62,0,.85,0,1.4);g.add(b);}
- const R=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.35+i*.06,7),new THREE.MeshBasicMaterial({color:'#fff4c0',transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.position.set(.9+i*.32,2.6,-2.6-i*.3);m.rotation.z=-.42-i*.03;g.add(m);R.push(m);}
- const cams={base:[.15,.95,-.6,-.35,.85,5.6]};return scRet({g,fog:['#f6f2dc',18,95],cams,update(t){R.forEach((m,i)=>{m.material.opacity=.13+.07*Math.sin(t*.9+i*1.3);});J.rotation.z=Math.sin(t*.8)*.01;}});}
+ /* base=ふつうの昼 koe=声を聞く（まわりが暗くなり、教会の方から光がさす） ima=3年後。かすかな光だけ */
+ const LX=1.5,LY=4.9,LZ=-5.0,R=[],SL=new THREE.SpotLight('#ffe6b4',0,0,.17,1,0);SL.position.set(3.4,6.4,-.4);SL.target.position.set(-.12,.5,.7);const PL=new THREE.PointLight('#ffdfa8',0,3.4,1.4);PL.position.set(.75,1.15,1.25);g.add(PL);SL.castShadow=true;SL.shadow.mapSize.set(1024,1024);SL.shadow.bias=-.0008;SL.shadow.camera.near=1;SL.shadow.camera.far=16;g.add(SL,SL.target);
+ for(const [a,b,w0,w1,o,c] of [[0,-.15,.16,.62,.5,'#fff0c0'],[-.12,-.5,.08,.2,.34,'#fff8e0'],[.16,.28,.08,.24,.32,'#ffe2a0'],[.4,.9,.06,.3,.16,'#ffe9b8'],[-.45,-1.2,.05,.28,.14,'#ffe9b8'],[.7,1.7,.05,.34,.1,'#fff0d0']])R.push(sudiM(g,[LX+a,LY,LZ],[b,.02,.72],w0,w1,c,o));
+ const gl=(x,y,z,w,h,c,o,flat)=>{const m=mesh(new THREE.PlaneGeometry(w,h),addM(softTex('maru'),c,0),x,y,z,false);m.userData.o=o;m.renderOrder=6;if(flat){m.rotation.x=-Math.PI/2;m.renderOrder=3;}g.add(m);R.push(m);};
+ gl(LX,3.35,LZ,3.6,3.6,'#fff4d0',1);gl(LX,3.35,LZ+.05,9,7.5,'#ffd890',.5);gl(-.15,.03,.72,2.7,1.9,'#ffdc98',.4,1);gl(-.12,.95,.55,1.5,1.9,'#ffe9b8',.26);
+ const DU=petals(g,60,'#fff0c0',1.7),DM=g.children[g.children.length-1];DM.material=new THREE.PointsMaterial({color:'#ffeebc',size:.026,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});DM.position.set(-.1,0,.5);
+ const G={base:0,koe:1,ima:.22},c0=new THREE.Color('#fff0c8'),c1=new THREE.Color('#7f90d8'),h0=new THREE.Color('#cfe0ff'),h1=new THREE.Color('#6f80c0'),f0=new THREE.Color('#f6f2dc'),f1=new THREE.Color('#4a5270'),k0=new THREE.Color('#ffffff'),k1=new THREE.Color('#3c466c');let K=0,T=0,lt=-9,imm=false;
+ const ap=(t)=>{const e=K*K*(3-2*K),b=1+.06*Math.sin(t*.9);sun.intensity=.85-.67*e;sun.color.copy(c0).lerp(c1,e);hemi.intensity=.64-.3*e;hemi.color.copy(h0).lerp(h1,e);SK.material.color.copy(k0).lerp(k1,e);SL.intensity=1.15*e;PL.intensity=.85*e;R.forEach((m,i)=>{m.material.opacity=m.userData.o*e*(b+.07*Math.sin(t*.7+i*1.9));m.visible=e>.01;});DM.material.opacity=.9*e;DM.visible=e>.01;FG.copy(f0).lerp(f1,e);if(cur===me&&scene.fog)scene.fog.color.copy(FG);me.fog[0]='#'+FG.getHexString();},FG=new THREE.Color();
+ const cams={base:[.15,.95,-.6,-.35,.85,5.6],koe:[.15,.95,-.6,-.35,.85,5.6],ima:[.15,.95,-.6,-.35,.85,5.6]};
+ const me=scRet({g,fog:['#f6f2dc',18,95],cams,same:(a,b)=>a==='base'&&b==='koe',on(v){T=G[v]??0;if(imm||cur!==me||clock-lt>.6||T<K)K=T;ap(clock);},update(t,dt){lt=clock;if(K<T)K=Math.min(T,K+dt/3.2);ap(t);if(DM.visible)DU(t*.16);J.rotation.z=Math.sin(t*.8)*.01;}});
+ const ps=me.pose;me.pose=v=>{imm=true;const c=ps(v);imm=false;return c;};return me;}
 /* 牛や羊をつれて、城壁の町へ（左から右へ） */
 function scMichi(){seed=761;const g=new THREE.Group();g.add(sky('#6a94c0','#f2dcc0','#8a9a6a'));dayL(g,{sc:'#ffe0b8',sp:[-6,8,5]});flatGround(g,'#8aae56');g.add(mesh(box(40,.02,1.9),M('#b8a478'),0,.006,.45,false));const w=water(80,1.8,'#5a92b4');w.position.set(0,.03,-3.2);g.add(w);for(let i=0;i<24;i++)g.add(place(zoki(rr(1.4,2.4)),rr(-14,14),0,rr(-9,-4.6)));
  {const T=new THREE.Group();for(let i=0;i<5;i++)T.add(place(jouheki(2,1.5),-4+i*2,0,0));T.add(place(joumon(2.1),0,0,.1));for(const x of [-5,5])T.add(place(maruto(2.4,.5,'#6a5a5a'),x,0,0));T.add(place(kyokai(),-2,0,-2.6,0,1.6));for(let i=0;i<8;i++)T.add(place(mati(i%4),-4.4+i*1.2,.4,-1.8-(i%2),0,1.3));place(T,2.2,0,-15,-.12,1.15);g.add(T);}okaRow(g,6,-56,-50,-36,36,'#8a9a80');
@@ -1179,7 +1200,7 @@ function snap(img){
  const [n,v]=img.split(':'),sc=getScene(n),c=sc.pose&&(v||n!=='map')?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
  if(!isCur){snapScene.add(sc.g);{const dd=Math.hypot(c[3],c[4],c[5]),k=sc.fog?Math.max(1,dd*1.6/sc.fog[2]):1;snapScene.fog=sc.fog?new THREE.Fog(sc.fog[0],sc.fog[1]*k,sc.fog[2]*k):null;}tgt=snapScene;}
  snapCam.position.set(c[0]+c[3]*.95,c[1]+c[4]*.9,c[2]+c[5]*.95);snapCam.lookAt(c[0],c[1]+.2,c[2]);{const dd=Math.hypot(c[3],c[4],c[5]);snapCam.near=dd>30?dd*.3:.1;snapCam.updateProjectionMatrix();}snapCam.updateMatrixWorld();
- ren.setRenderTarget(snapRT);ren.clear();ren.render(tgt,snapCam);ren.readRenderTargetPixels(snapRT,0,0,SW,SH,snapBuf);ren.setRenderTarget(null);
+ UD.value=sc.g.userData.day?1:0;ren.setRenderTarget(snapRT);ren.clear();ren.render(tgt,snapCam);ren.readRenderTargetPixels(snapRT,0,0,SW,SH,snapBuf);ren.setRenderTarget(null);
  if(!isCur)snapScene.remove(sc.g);if(v&&sc.unpose)sc.unpose();if(isCur&&sc.pose&&n!=='map')sc.pose(curVar||undefined);
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const x=cv2.getContext('2d'),id=x.createImageData(SW,SH);
  for(let y=0;y<SH;y++)id.data.set(snapBuf.subarray((SH-1-y)*SW*4,(SH-y)*SW*4),y*SW*4);
@@ -1217,7 +1238,7 @@ function loop(now){
  cam.updateMatrixWorld();
  for(const l of labelEls){const [x,y,z]=scr(l.p);l.el.style.left=x+'px';l.el.style.top=y+'px';const vis=!(cur&&cur.hideLbl)&&(!l.v||(l.v[0]==='-'?!vin(l.v.slice(1)):vin(l.v)));l.el.style.opacity=z<1&&vis?1:0;}
  if(curName.startsWith('battle'))updBars();
- ren.render(scene,cam);requestAnimationFrame(loop);
+ UD.value=cur&&cur.g.userData.day?Math.max(0,Math.min(1,(cur.g.userData.sun()-.42)/.3)):0;UT.value=clock;ren.render(scene,cam);requestAnimationFrame(loop);
 }
 
 /* ================= 人物の顔 ================= */
@@ -1583,7 +1604,7 @@ const EVENTS=[
  {id:'futari',ch:2,y:'1422年',n:'二人の王',img:'map:f22',t:'8月にヘンリー5世、10月にシャルル6世がなくなった。赤ちゃんのヘンリー6世と、王太子シャルル。フランスに、2人の王が立つことになった。'},
  {id:'domremy',ch:0,y:'1412年ごろ〜',n:'ドンレミ村のジャンヌ',img:'mura:uti',t:'ムーズ川のほとりの小さな村で、農家の娘として育った。まわりにはブルゴーニュ派の土地が多かったが、村の人びとは王太子の味方だった。'},
  {id:'usi1425',ch:0,y:'1425年',n:'ぬすまれた牛',img:'mura:kane',t:'武装した一団が村の家畜をうばっていった。村の領主の女性が、知り合いの貴族に助けをもとめ、牛たちは取りもどされた。'},
- {id:'koe',ch:0,y:'1425年ごろ',n:'ジャンヌが語った「声」',img:'niwa',t:'13歳の夏、父の庭で、はじめて声を聞いたとジャンヌは語った。声が何だったのかについては、信仰の体験、心のはたらきなど、いろいろな考え方がある。'},
+ {id:'koe',ch:0,y:'1425年ごろ',n:'ジャンヌが語った「声」',img:'niwa:koe',t:'13歳の夏、父の庭で、はじめて声を聞いたとジャンヌは語った。声が何だったのかについては、信仰の体験、心のはたらきなど、いろいろな考え方がある。'},
  {id:'vau1',ch:1,y:'1428年 5月',n:'最初のヴォークルール',img:'vau:haru',t:'ジャンヌは親せきのラクサールとともに守備隊長をたずね、王太子の所へ送ってほしいとたのんだ。隊長は相手にせず、家へ帰すように言った。'},
  {id:'neuf',ch:1,y:'1428年 7月',n:'ヌシャトーへの避難',img:'michi',t:'ブルゴーニュ派の軍が近づき、村の人びとは、家畜をつれて城壁のある町へにげた。もどってみると、村はひどくあらされ、教会も焼けていた。'},
  {id:'vau2',ch:2,y:'1429年 1〜2月',n:'あきらめないジャンヌ',img:'vau:fuyu',t:'ジャンヌはふたたび町へ行き、数週間とどまった。町の人や守備隊の中に、味方が少しずつふえていった。'},
@@ -1774,10 +1795,10 @@ const PRO=[
  {bg:'mura:uti',tag:['1425年','ドンレミの村'],sp:'jeannette',right:1,t:'……だれも、おわらせてくれないの？'},
  {bg:'mura:uti',sp:'jacques',t:'王さまたちの争いは、わしらには、どうにもならんさ。さあ、日がくれる前に、羊を小屋に入れておいで。'},
  {bg:'niwa',tag:['1425年ごろの夏','ジャンヌの家の庭'],ev:'koe',pp:['seijin'],t:'その夏の、ある昼のこと。ジャンヌは、家の庭に出ていた。ここからは、のちに本人が語った話である。'},
- {bg:'niwa',sp:'jeannette',t:'……だれ？ 教会の方から、声が聞こえる。それに、このまぶしい光は、何？ ……こわい。'},
- {bg:'niwa',t:'声は、よい行いをして、教会に通うように言ったという。ジャンヌは、それを天使や聖女の声だと信じた。本当は何だったのか。それは、いまもだれにもわからない。'},
- {bg:'niwa',tag:['それから','ジャンヌの家の庭'],t:'その後も、声は何度も聞こえたという。そして、しだいに、とんでもないことを言うようになった。「フランスの王太子を助けに行きなさい」と。'},
- {bg:'niwa',sp:'jeannette',t:'わたしは、ただの村の娘です。馬にも乗れないし、戦い方だって、何も知りません！'}
+ {bg:'niwa:koe',sp:'jeannette',right:1,t:'……だれ？ 教会の方から、声が聞こえる。それに、このまぶしい光は、何？ ……こわい。'},
+ {bg:'niwa:koe',t:'声は、よい行いをして、教会に通うように言ったという。ジャンヌは、それを天使や聖女の声だと信じた。本当は何だったのか。それは、いまもだれにもわからない。'},
+ {bg:'niwa:koe',tag:['それから','ジャンヌの家の庭'],t:'その後も、声は何度も聞こえたという。そして、しだいに、とんでもないことを言うようになった。「フランスの王太子を助けに行きなさい」と。'},
+ {bg:'niwa:koe',sp:'jeannette',right:1,t:'わたしは、ただの村の娘です。馬にも乗れないし、戦い方だって、何も知りません！'}
 ];
 const CH1=[
  {bg:'map:two',tag:['1337年〜','百年戦争'],ev:'hajimari',pp:['edward','philippe','igirisu','furansu'],t:'これは、ジャンヌの時代より前の話。ここからは、敵だったイングランドの側の目で、長弓の戦いを見てみよう。1337年に始まった戦争で、海をわたってきたのは、王エドワード3世だった。'},
@@ -1980,7 +2001,7 @@ const CH2=[
  {bg:'map:domr',tag:['1422年','ドンレミ'],t:'そして、東のはずれの小さな村ドンレミは、まわりをブルゴーニュ派にかこまれながら、王太子の味方をつづけていた。ジャンヌは、10歳くらいになっていた。'}
 ];
 const CH3=[
- {bg:'niwa',tag:['1428年','ジャンヌの家の庭'],pp:['jeannette'],t:'3年がたった。ジャンヌには、あの声が、いまも聞こえていた。けれども、家族のだれにも、話していなかった。'},
+ {bg:'niwa:ima',tag:['1428年','ジャンヌの家の庭'],pp:['jeannette'],t:'3年がたった。ジャンヌには、あの声が、いまも聞こえていた。けれども、家族のだれにも、話していなかった。'},
  {bg:'mura:uti',tag:['1428年','ドンレミの村'],sp:'romee',t:'ジャネット。お父さんがね、ゆうべ、いやな夢を見たんですって。あなたが、兵隊たちといっしょに、遠くへ行ってしまう夢を。'},
  {bg:'mura:uti',sp:'jeannette',right:1,t:'（えっ……。声のことは、だれにも言っていないのに。どうして、お父さんが、そんな夢を？）'},
  {bg:'mura:uti',sp:'jacques',t:'夢の話でも、わしは、ぜったいにゆるさんぞ。いいな、ジャンヌ。'},
