@@ -1584,8 +1584,8 @@ const EVENTS=[
  {id:'domremy',ch:0,y:'1412年ごろ〜',n:'ドンレミ村のジャンヌ',img:'mura:uti',t:'ムーズ川のほとりの小さな村で、農家の娘として育った。まわりにはブルゴーニュ派の土地が多かったが、村の人びとは王太子の味方だった。'},
  {id:'usi1425',ch:0,y:'1425年',n:'ぬすまれた牛',img:'mura:kane',t:'武装した一団が村の家畜をうばっていった。村の領主の女性が、知り合いの貴族に助けをもとめ、牛たちは取りもどされた。'},
  {id:'koe',ch:0,y:'1425年ごろ',n:'ジャンヌが語った「声」',img:'niwa',t:'13歳の夏、父の庭で、はじめて声を聞いたとジャンヌは語った。声が何だったのかについては、信仰の体験、心のはたらきなど、いろいろな考え方がある。'},
- {id:'neuf',ch:1,y:'1428年 7月',n:'ヌシャトーへの避難',img:'michi',t:'ブルゴーニュ派の軍が近づき、村の人びとは、家畜をつれて城壁のある町へにげた。もどってみると、村はひどくあらされ、教会も焼けていた。'},
  {id:'vau1',ch:1,y:'1428年 5月',n:'最初のヴォークルール',img:'vau:haru',t:'ジャンヌは親せきのラクサールとともに守備隊長をたずね、王太子の所へ送ってほしいとたのんだ。隊長は相手にせず、家へ帰すように言った。'},
+ {id:'neuf',ch:1,y:'1428年 7月',n:'ヌシャトーへの避難',img:'michi',t:'ブルゴーニュ派の軍が近づき、村の人びとは、家畜をつれて城壁のある町へにげた。もどってみると、村はひどくあらされ、教会も焼けていた。'},
  {id:'vau2',ch:2,y:'1429年 1〜2月',n:'あきらめないジャンヌ',img:'vau:fuyu',t:'ジャンヌはふたたび町へ行き、数週間とどまった。町の人や守備隊の中に、味方が少しずつふえていった。'},
  {id:'otoko',ch:2,y:'1429年 2月',n:'男の服を着る',img:'vau:machi',t:'旅の安全のため、ジャンヌは男の服を着て、髪も短くした。これはのちに、裁判で大きな問題にされることになる。'},
  {id:'kadode',ch:2,y:'1429年 2月下旬',n:'シノンへの旅',img:'tabi',t:'ジャンヌと6人の男たちは、敵の土地を11日間で通りぬけた。出発の日は、2月13日とも、22日ごろともいわれる。'},
@@ -1639,11 +1639,16 @@ let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&(CH[ch].battle?SAVE.clear[CH[ch].battle]:((ch===0&&SAVE.seen.intro)||SAVE.seen['story'+ch]||(!CH[ch].ex&&CH[ch+1]&&!CH[ch+1].ex&&chCleared(ch+1)))));
 const ppOk=k=>!!(SAVE.seen.pp[k]||chCleared(PEOPLE[k].ch));
 const evOk=id=>{const e=EVENTS.find(e=>e.id===id);return !!(SAVE.seen.ev[id]||(e&&chCleared(e.ch)));};
-function markLine(l){const sv=SAVE.seen;let ch=false;const mk=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=true;}};mk(sv.ev,l.ev);if(PEOPLE[l.sp])mk(sv.pp,l.sp);(l.pp||[]).forEach(k=>mk(sv.pp,k));if(ch){save();REC_NEW=true;document.querySelectorAll('.recb').forEach(b=>b.classList.add('nw'));}}
+/* いまの場面に合う関係図をさがす。昔話では昔話の図、いまの話ではその章の図 */
+let REC_AT={ch:null,ev:null};
+function chartOf(ch){let i=CHART.findIndex(c=>c.c===ch&&!c.s);if(i<0)for(let n=ch-1;n>=0&&i<0;n--)i=CHART.findIndex(c=>c.c===n&&!c.s);return i;}
+function recAim(l){const own=CHART.findIndex(c=>c.c===CURCH&&!c.s);if(!l.fb&&own>=0){REC_AT.ch=own;REC_AT.fb=false;if(l.ev)REC_AT.ev=l.ev;return;}const ks=[...(l.pp||[]),...(l.trio||[]),...(l.fb||!l.sp?[]:[l.sp])];let best=-1,bs=0;CHART.forEach((c,i)=>{const n=ks.filter(k=>c.nodes[k]).length+(l.ev&&c.rels.some(r=>r.ev===l.ev)?2:0);if(!n)return;const s=n+(c.c===CURCH?.6:0)+(!!c.s===!!l.fb?1.5:0)-(CH[c.c].ex&&!(CH[CURCH]||{}).ex?1:0)+(i===REC_AT.ch?.5:0);if(s>bs){bs=s;best=i;}});
+ if(best>=0)REC_AT.ch=best;else if(!l.fb&&REC_AT.fb)REC_AT.ch=chartOf(CURCH);REC_AT.fb=!!l.fb;if(l.ev)REC_AT.ev=l.ev;}
+function markLine(l){if(CURCH!==null)recAim(l);const sv=SAVE.seen;let ch=false;const mk=(o,k)=>{if(k&&!o[k]){o[k]=1;ch=true;}};mk(sv.ev,l.ev);if(PEOPLE[l.sp])mk(sv.pp,l.sp);(l.pp||[]).forEach(k=>mk(sv.pp,k));if(ch){save();REC_NEW=true;document.querySelectorAll('.recb').forEach(b=>b.classList.add('nw'));}}
 let recTab='rel',recRels=[],recCh=null,evList=[],evPos=0;
-function openRec(){REC_NEW=false;document.querySelectorAll('.recb').forEach(b=>b.classList.remove('nw'));$('#rec').classList.add('on');recCh=CHART.findIndex(c=>c.c===CURCH);renderRec();recTop();}
+function openRec(){REC_NEW=false;document.querySelectorAll('.recb').forEach(b=>b.classList.remove('nw'));$('#rec').classList.add('on');{const at=CURCH!==null?CURCH:SAVE.cur;recCh=REC_AT.ch!==null?REC_AT.ch:at!=null?chartOf(at):-1;}renderRec();recTop();}
 /* 出来事は、いま進めている章の見出しまで送る */
-function recTop(){const b=$('#rbody'),h=recTab!=='rel'&&CURCH!==null&&b.querySelector(`h3[data-ch="${CURCH}"]`);b.scrollTop=h?h.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-8:0;}
+function recTop(){const b=$('#rbody'),at=CURCH!==null?CURCH:SAVE.cur,ei=EVENTS.findIndex(e=>e.id===REC_AT.ev),h=recTab!=='rel'&&at!=null&&((EVENTS[ei]&&b.querySelector(`.evr[data-e="${ei}"]`))||b.querySelector(`h3[data-ch="${at}"]`));b.scrollTop=h?h.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-8:0;}
 function inner(k){return POR[k].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');}
 function renderRec(){
  document.querySelectorAll('#rec .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===recTab));
@@ -1651,7 +1656,7 @@ function renderRec(){
  if(recTab==='rel'){
   const vis=CHART.map((c,ci)=>Object.keys(c.nodes).some(k=>PEOPLE[k].ch===c.c&&ppOk(k))||!!(c.ev&&evOk(c.ev))||(c.c===CURCH&&Object.keys(c.nodes).some(ppOk)));
   if(!vis.some(Boolean)){body.innerHTML='<p class="rempty">物語を進めると、人物があらわれます。</p>';return;}
-  if(recCh==null||recCh<0||!vis[recCh])recCh=vis.lastIndexOf(true);
+  if(recCh==null||recCh<0||!vis[recCh]){let j=Math.min(recCh==null||recCh<0?vis.length-1:recCh,vis.length-1);while(j>=0&&!vis[j])j--;recCh=j>=0?j:vis.indexOf(true);}
   const C=CHART[recCh],P=Object.keys(C.nodes).filter(ppOk);recRels=C.rels.filter(r=>ppOk(r.a)&&ppOk(r.b)&&(!r.ev||evOk(r.ev)));
   const pos=k=>C.nodes[k],AS=C.as||{},PP=k=>Object.assign({},PEOPLE[k],AS[k]);
   let s=`<svg viewBox="0 0 360 ${C.h}" class="chart">`;
@@ -1768,8 +1773,8 @@ const PRO=[
  {bg:'map:f22',tag:['1425年','いまのフランス'],sp:'jacques',t:'それでも、戦いはおわらん。いまでは、北はイングランド、東はその味方のブルゴーニュ公のものだ。王太子さまにのこったのは、川から南だけになってしまった。'},
  {bg:'mura:uti',tag:['1425年','ドンレミの村'],sp:'jeannette',right:1,t:'……だれも、おわらせてくれないの？'},
  {bg:'mura:uti',sp:'jacques',t:'王さまたちの争いは、わしらには、どうにもならんさ。さあ、日がくれる前に、羊を小屋に入れておいで。'},
- {bg:'niwa',tag:['1425年ごろの夏','ジャンヌの家の庭'],ev:'koe',pp:['seijin'],t:'その夏の、ある昼のことである。本人が、のちにこう語っている。'},
- {bg:'niwa',sp:'jeannette',t:'父の庭にいたときでした。教会の方から、声が聞こえたんです。まぶしい光もさしていました。はじめは、とてもこわかった……。'},
+ {bg:'niwa',tag:['1425年ごろの夏','ジャンヌの家の庭'],ev:'koe',pp:['seijin'],t:'その夏の、ある昼のこと。ジャンヌは、家の庭に出ていた。ここからは、のちに本人が語った話である。'},
+ {bg:'niwa',sp:'jeannette',t:'……だれ？ 教会の方から、声が聞こえる。それに、このまぶしい光は、何？ ……こわい。'},
  {bg:'niwa',t:'声は、よい行いをして、教会に通うように言ったという。ジャンヌは、それを天使や聖女の声だと信じた。本当は何だったのか。それは、いまもだれにもわからない。'},
  {bg:'niwa',tag:['それから','ジャンヌの家の庭'],t:'その後も、声は何度も聞こえたという。そして、しだいに、とんでもないことを言うようになった。「フランスの王太子を助けに行きなさい」と。'},
  {bg:'niwa',sp:'jeannette',t:'わたしは、ただの村の娘です。馬にも乗れないし、戦い方だって、何も知りません！'}
@@ -1975,7 +1980,10 @@ const CH2=[
  {bg:'map:domr',tag:['1422年','ドンレミ'],t:'そして、東のはずれの小さな村ドンレミは、まわりをブルゴーニュ派にかこまれながら、王太子の味方をつづけていた。ジャンヌは、10歳くらいになっていた。'}
 ];
 const CH3=[
- {bg:'mura:uti',tag:['1428年','ドンレミの村'],sp:'jacques',t:'いやな夢を見た。ジャンヌが、兵隊たちといっしょに、遠くへ行ってしまう夢だ。……そんなことは、ぜったいにゆるさんぞ。'},
+ {bg:'niwa',tag:['1428年','ジャンヌの家の庭'],pp:['jeannette'],t:'3年がたった。ジャンヌには、あの声が、いまも聞こえていた。けれども、家族のだれにも、話していなかった。'},
+ {bg:'mura:uti',tag:['1428年','ドンレミの村'],sp:'romee',t:'ジャネット。お父さんがね、ゆうべ、いやな夢を見たんですって。あなたが、兵隊たちといっしょに、遠くへ行ってしまう夢を。'},
+ {bg:'mura:uti',sp:'jeannette',right:1,t:'（えっ……。声のことは、だれにも言っていないのに。どうして、お父さんが、そんな夢を？）'},
+ {bg:'mura:uti',sp:'jacques',t:'夢の話でも、わしは、ぜったいにゆるさんぞ。いいな、ジャンヌ。'},
  {bg:'mura:uti',sp:'jeannette',right:1,t:'（お父さんには、まだ言えない……。）'},
  {bg:'map:meuse',tag:['1428年 5月','ムーズ川のほとり'],t:'ジャンヌは16歳くらいになっていた。ある日、村を出て、親せきのラクサールの家へ行き、だれにも言えなかったことを、うち明けたのである。'},
  {bg:'vau:haru',tag:['1428年 5月','ヴォークルールの城'],pp:['laxart'],sp:'laxart',t:'ジャンヌ、本気なのか。隊長さまに「王太子の所へ行かせてくれ」なんて……。わらわれるだけだぞ。'},
@@ -3746,7 +3754,7 @@ async function startBattle(id,again,under){
 }
 function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').textContent=c.sub;$('#chn').textContent=c.name;$('#chy').textContent=c.year;el.classList.add('on');let done=false;const fin=()=>{if(done)return;done=true;el.classList.remove('on');el.onclick=null;res();};el.onclick=fin;setTimeout(fin,2600);});}
 async function runChapter(i,skipStory){
- hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;LASTMAP=null;
+ hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;LASTMAP=null;REC_AT={ch:chartOf(i),ev:null};SAVE.cur=i;save();
  {const fb=!skipStory&&c.pre&&c.pre.find(l=>l.bg);if(fb)setTimeout(()=>{show(fb.bg.split(':')[0]);},500);}
  if(skipStory&&c.battle){const tp=chapterTitle(c);await wait(450);startBattle(c.battle,false,tp);return;}
  await chapterTitle(c);
