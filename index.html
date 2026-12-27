@@ -118,7 +118,7 @@ body.fb #gl,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(.96) brightnes
 .ntc{position:relative;padding-right:64px}.seal{position:absolute;right:0;top:0;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#c0392b,#7a1410);color:#f6d7c8;font:800 12px serif;letter-spacing:.05em;box-shadow:0 2px 6px #0008;transform:rotate(-12deg)}
 .ntc small{display:block;color:#d9a441;font-size:13px}.hist{margin-top:12px;padding:10px 12px;border-left:3px solid #d9a441;background:#ffffff0a;font-size:14px}.hist b{display:block;font-size:13px;color:#d9a441}
 .cb button:disabled{opacity:.35}
-.chap{position:absolute;inset:0;z-index:45;display:none;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#2a1a12ee,#0b0907f8 70%);cursor:pointer}.chap.on{display:grid}
+.chap{position:absolute;inset:0;z-index:45;display:none;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,#2a1a12ee,#0b0907f8 70%);cursor:pointer}.chap.on{display:grid}.chap.off{opacity:0;pointer-events:none;transition:opacity .5s ease}
 .chap small{display:block;font:800 20px 'Shippori Mincho B1',serif;color:#d9a441;letter-spacing:.3em}.chap b{display:block;margin-top:8px;font:800 34px/1.2 'Shippori Mincho B1',serif;color:#f6eedd;text-shadow:0 2px 12px #000}.chap i{display:block;margin-top:14px;font-style:normal;font-size:14px;opacity:.75}
 .chap>div{animation:cf 1s ease}@keyframes cf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .banner{position:absolute;left:0;right:0;top:42%;z-index:25;padding:12px 0;text-align:center;font:800 30px 'Shippori Mincho B1',serif;color:#fff;transform:translateX(-110%);pointer-events:none;text-shadow:0 2px 0 #0008}
@@ -3778,12 +3778,12 @@ async function startBattle(id,again,under){
  if(BD.enemyFirst){F.skipInc=true;await enemyPhase();return;}
  await banner((BD.pside||PSIDE)+'のターン'+(BD.dayNight?(F.turn%2?'（夜）':'（昼）'):''),'p');S.phase='p';lastPoke=Date.now();render();
 }
-function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').textContent=c.sub;$('#chn').textContent=c.name;$('#chy').textContent=c.year;el.classList.add('on');let done=false;const fin=()=>{if(done)return;done=true;el.classList.remove('on');el.onclick=null;res();};el.onclick=fin;setTimeout(fin,2600);});}
+function chapterTitle(c){return new Promise(res=>{const el=$('#chap');$('#chs').textContent=c.sub;$('#chn').textContent=c.name;$('#chy').textContent=c.year;el.classList.remove('off');el.classList.add('on');let done=false;const fin=()=>{if(done)return;done=true;el.classList.add('off');el.onclick=null;setTimeout(()=>{if(el.classList.contains('off'))el.classList.remove('on','off');},520);res();};el.onclick=fin;setTimeout(fin,2600);});}
 async function runChapter(i,skipStory){
  hideBattleUI();$('#title').classList.remove('on');const c=CH[i];CURCH=i;LASTMAP=null;REC_AT={ch:chartOf(i),ev:null};SAVE.cur=i;save();
- {const fb=!skipStory&&c.pre&&c.pre.find(l=>l.bg);if(fb)setTimeout(()=>{show(fb.bg.split(':')[0]);},500);}
+ /* 題のうしろで、1枚めの画面を（変化もふくめて）用意しておく。地図だけは、前の章の場所から動きだすので、変化なしで出す */const fb=!skipStory&&c.pre&&c.pre.find(l=>l.bg),[fn,fv]=fb?fb.bg.split(':'):[];let ready=!fb;const prep=()=>{if(ready)return;ready=true;if(fn==='map'){show(fn);return;}LBGM=fb.bgm||'';setFB(!!fb.fb);show(fn,fv);};setTimeout(prep,500);
  if(skipStory&&c.battle){const tp=chapterTitle(c);await wait(450);startBattle(c.battle,false,tp);return;}
- await chapterTitle(c);
+ await chapterTitle(c);prep();if(fb&&fn!=='map'&&cur&&cur.setVariant){cur.setVariant(fv||'base');DAY0=clock;}/* 動きを、題が消えたときから始める */
  if(!skipStory)await talk(c.pre);
  if(!c.battle){if(i===0)SAVE.seen.intro=1;SAVE.seen['story'+i]=1;save();
   if(c.did){const btns=[];if(CH[i+1]&&!CH[i+1].ex)btns.push([CH[i+1].short+'へ','next']);btns.push(['タイトルへ','ti']);
