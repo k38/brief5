@@ -117,3 +117,4 @@ python3 tests/rec.py
 - `chapters/fix_1228_jimen.py`：外の場面ぜんぶの地面をこまかくした。部品は `kusaji(g,色,{z1,gap,…})` 草地、`tutimiti(g,x0,z0,z1,W,色,{yoko,…})` 土の道、`isimiti` 石だたみ、`yukiji` 雪。自前の乱数なので、場面のならびは変わらない。水や道の上は `gap(x,z)` でよける。
 - `chapters/fix_1228_miti.py`：`tutimiti` を1枚のなめらかな帯に作り直した。`gc`＝まわりの地面の色（ふちがこの色へなじむ）、`owari`＝おくで消えていく長さ、`W1`＝おくのはば、`wr`＝わだちの間の半分（城門より狭くする）、`hf(x,z)`＝地面の高さ。
 - `chapters/fix_1228_ienami.py`：家なみの間かくを直した。`mati` の屋根の幅は 1.17×倍率なので、これよりつめてならべない。横の家なみは `ienami(T,x0,x1,z,倍率,{y,rows,far,no:[[教会x,z,倍率]]})`。
+- `tests/utusu.py`（12/28）：場面を iPhone 13 mini の大きさで撮り、描画回数と三角形の数も出す。`python3 tests/utusu.py 場面,変化 …`、`--all` で全場面。ほかのゲームの `dev/tests/` へ写しても動く。
